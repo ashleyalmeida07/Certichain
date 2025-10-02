@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Admin Dashboard - VeriCert</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+	<style>
+		/* Replaced glassmorphism variables with government-grade flat design colors */
+		:root {
+			--primary: #003366;
+			--primary-light: #004080;
+			--secondary: #138808;
+			--accent: #007BFF;
+			--background: #ffffff;
+			--surface: #f5f6fa;
+			--surface-elevated: #ffffff;
+			--text-primary: #1a1a1a;
+			--text-secondary: #666666;
+			--text-muted: #999999;
+			--border: #e0e0e0;
+			--border-light: #f0f0f0;
+			--success: #138808;
+			--warning: #ff9800;
+			--error: #d32f2f;
+			--shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+			--shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.15);
+			--verified: #138808;
+			--suspicious: #ff9800;
+			--fraud: #d32f2f;
+			--blacklisted: #d32f2f;
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			background: var(--background);
+			color: var(--text-primary);
+			line-height: 1.6;
+			min-height: 100vh;
+		}
+
+		/* Added government header with official branding */
+		.government-header {
+			background: var(--surface);
+			padding: 1rem 2rem;
+			border-bottom: 1px solid var(--border);
+			text-align: center;
+		}
+
+		.government-emblem {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 1rem;
+			margin-bottom: 0.5rem;
+		}
+
+		.emblem-icon {
+			width: 48px;
+			height: 48px;
+			background: var(--primary);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 1.5rem;
+		}
+
+		.government-title {
+			font-size: 1.5rem;
+			font-weight: 700;
+			color: var(--primary);
+			margin: 0;
+		}
+
+		.government-subtitle {
+			font-size: 0.9rem;
+			color: var(--text-secondary);
+			margin: 0;
+		}
+
+		/* Replaced glassmorphism header with flat government-style header */
+		header {
+			background: var(--primary);
+			color: white;
+			padding: 1rem 2rem;
+			box-shadow: var(--shadow);
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+		}
+
+		.nav-container {
+			max-width: 1400px;
+			margin: 0 auto;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-size: 1.5rem;
+			font-weight: 700;
+			color: white;
+		}
+
+		.brand::before {
+			content: '🏛️';
+			font-size: 2rem;
+		}
+
+		.brand-text {
+			display: flex;
+			flex-direction: column;
+			line-height: 1.2;
+		}
+
+		.brand-sub {
+			font-size: 11px;
+			color: rgba(255, 255, 255, 0.8);
+			font-weight: 400;
+		}
+
+		.header-controls {
+			display: flex;
+			gap: 12px;
+			align-items: center;
+		}
+
+		.search {
+			width: 280px;
+			padding: 8px 12px;
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			border-radius: 4px;
+			background: rgba(255, 255, 255, 0.1);
+			color: white;
+			transition: all 0.2s ease;
+		}
+
+		.search:focus {
+			outline: none;
+			border-color: rgba(255, 255, 255, 0.5);
+			background: rgba(255, 255, 255, 0.15);
+		}
+
+		.search::placeholder {
+			color: rgba(255, 255, 255, 0.7);
+		}
+
+		/* Simplified button styles to flat government design */
+		.theme-toggle {
+			background: rgba(255, 255, 255, 0.1);
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			color: white;
+			padding: 8px 12px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 12px;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			transition: all 0.2s ease;
+		}
+
+		.theme-toggle:hover {
+			background: rgba(255, 255, 255, 0.2);
+		}
+
+		.container {
+			max-width: 1400px;
+			margin: 0 auto;
+			padding: 24px;
+		}
+
+		/* Replaced glassmorphism cards with flat government-style cards */
+		.card {
+			background: var(--surface-elevated);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			box-shadow: var(--shadow);
+			transition: box-shadow 0.2s ease;
+		}
+
+		.card:hover {
+			box-shadow: var(--shadow-elevated);
+		}
+
+		/* Updated KPI cards to use flat design with government colors */
+		.kpis {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 16px;
+			margin-bottom: 24px;
+		}
+
+		.kpi {
+			background: var(--surface-elevated);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			padding: 20px;
+			text-align: center;
+			box-shadow: var(--shadow);
+			transition: box-shadow 0.2s ease;
+		}
+
+		.kpi:hover {
+			box-shadow: var(--shadow-elevated);
+		}
+
+		.kpi.institutions {
+			border-left: 4px solid var(--primary);
+		}
+
+		.kpi.verified {
+			border-left: 4px solid var(--success);
+		}
+
+		.kpi.blacklisted {
+			border-left: 4px solid var(--error);
+		}
+
+		.kpi.suspicious {
+			border-left: 4px solid var(--warning);
+		}
+
+		.kpi.fraud {
+			border-left: 4px solid var(--error);
+		}
+
+		.kpi .icon {
+			font-size: 24px;
+			color: var(--primary);
+			margin-bottom: 8px;
+		}
+
+		.kpi.verified .icon {
+			color: var(--success);
+		}
+
+		.kpi.blacklisted .icon,
+		.kpi.fraud .icon {
+			color: var(--error);
+		}
+
+		.kpi.suspicious .icon {
+			color: var(--warning);
+		}
+
+		.kpi .label {
+			font-size: 12px;
+			font-weight: 600;
+			color: var(--text-secondary);
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			margin-bottom: 4px;
+		}
+
+		.kpi .val {
+			font-size: 28px;
+			font-weight: 700;
+			color: var(--text-primary);
+			margin-bottom: 4px;
+		}
+
+		.kpi .desc {
+			font-size: 11px;
+			color: var(--text-muted);
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(12, 1fr);
+			gap: 20px;
+		}
+
+		.hd {
+			padding: 16px 20px;
+			border-bottom: 1px solid var(--border);
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-weight: 600;
+			color: var(--text-primary);
+		}
+
+		.bd {
+			padding: 20px;
+		}
+
+		/* Updated table styles to flat government design */
+		.table-wrap {
+			overflow-x: auto;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 13px;
+		}
+
+		th {
+			background: var(--surface);
+			color: var(--text-primary);
+			font-weight: 600;
+			padding: 12px 8px;
+			text-align: left;
+			border-bottom: 2px solid var(--border);
+			font-size: 11px;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		td {
+			padding: 12px 8px;
+			border-bottom: 1px solid var(--border-light);
+			color: var(--text-primary);
+		}
+
+		tr:hover {
+			background: var(--surface);
+		}
+
+		.mono {
+			font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+			font-size: 11px;
+		}
+
+		.muted {
+			color: var(--text-muted);
+		}
+
+		/* Updated pill styles to flat design */
+		.pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			padding: 4px 8px;
+			border-radius: 12px;
+			font-size: 10px;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		.pill.active {
+			background: rgba(19, 136, 8, 0.1);
+			color: var(--success);
+		}
+
+		.pill.blacklisted {
+			background: rgba(211, 47, 47, 0.1);
+			color: var(--error);
+		}
+
+		/* Updated alert type styles */
+		.alert-type {
+			padding: 2px 6px;
+			border-radius: 4px;
+			font-size: 10px;
+			font-weight: 600;
+			text-transform: uppercase;
+		}
+
+		.alert-type.not_found {
+			background: rgba(255, 152, 0, 0.1);
+			color: var(--warning);
+		}
+
+		.alert-type.mismatch {
+			background: rgba(211, 47, 47, 0.1);
+			color: var(--error);
+		}
+
+		.alert-type.pdf_forgeries {
+			background: rgba(211, 47, 47, 0.1);
+			color: var(--error);
+		}
+
+		/* Updated button styles to government flat design */
+		.primary {
+			background: var(--primary);
+			color: white;
+			border: none;
+			padding: 8px 16px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-weight: 600;
+			font-size: 12px;
+			transition: background-color 0.2s ease;
+		}
+
+		.primary:hover {
+			background: var(--primary-light);
+		}
+
+		.warn {
+			background: var(--warning);
+			color: white;
+			border: none;
+			padding: 4px 8px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-weight: 600;
+			font-size: 10px;
+			transition: background-color 0.2s ease;
+		}
+
+		.warn:hover {
+			background: #f57c00;
+		}
+
+		button {
+			background: var(--surface);
+			border: 1px solid var(--border);
+			color: var(--text-primary);
+			padding: 4px 8px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 10px;
+			transition: all 0.2s ease;
+		}
+
+		button:hover {
+			background: var(--border-light);
+		}
+
+		.row-actions {
+			display: flex;
+			gap: 4px;
+		}
+
+		/* Updated stats grid to flat design */
+		.stats-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 16px;
+		}
+
+		.stat-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 8px 0;
+			border-bottom: 1px solid var(--border-light);
+		}
+
+		.stat-item:last-child {
+			border-bottom: none;
+		}
+
+		.stat-item span:first-child {
+			color: var(--text-secondary);
+			font-size: 12px;
+		}
+
+		.stat-item span:last-child {
+			font-weight: 600;
+			color: var(--text-primary);
+		}
+
+		/* Updated activity stream styles */
+		.activity-item {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 8px;
+			border-bottom: 1px solid var(--border-light);
+			font-size: 12px;
+		}
+
+		.activity-item:last-child {
+			border-bottom: none;
+		}
+
+		.activity-icon {
+			color: var(--primary);
+		}
+
+		.activity-text {
+			flex: 1;
+			color: var(--text-primary);
+		}
+
+		.activity-time {
+			color: var(--text-muted);
+			font-size: 10px;
+		}
+
+		.recent-activity-item {
+			padding: 12px;
+			border-bottom: 1px solid var(--border-light);
+		}
+
+		.recent-activity-item:last-child {
+			border-bottom: none;
+		}
+
+		/* Mobile responsiveness */
+		@media (max-width: 768px) {
+			.container {
+				padding: 16px;
+			}
+
+			.kpis {
+				grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+				gap: 12px;
+			}
+
+			.grid {
+				grid-template-columns: 1fr;
+			}
+
+			.search {
+				width: 200px;
+			}
+
+			.header-controls {
+				flex-direction: column;
+				gap: 8px;
+			}
+		}
+
+		/* Accessibility improvements */
+		.sr-only {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+
+		/* Focus indicators */
+		button:focus,
+		input:focus,
+		select:focus {
+			outline: 2px solid var(--primary);
+			outline-offset: 2px;
+		}
+	</style>
+</head>
+
+<body>
+
+
+	<header>
+		<div class="nav-container">
+			<div class="brand">
+				<div class="brand-text">
+					<div class="brand-main">Admin Dashboard</div>
+					<div class="brand-sub">Certificate Verification System</div>
+				</div>
+			</div>
+			<div class="header-controls">
+				<input id="search" class="search" placeholder="🔍 Search institutions, alerts, certificates..." />
+				<button id="logoutBtn" class="theme-toggle" style="border-color:var(--error);">
+					<span><i class="fas fa-sign-out-alt"></i></span>
+					<span>Logout</span>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<div class="container">
+		<div class="kpis">
+			<div class="kpi institutions">
+				<div class="icon"><i class="fas fa-university"></i></div>
+				<div class="label">Institutions</div>
+				<div id="kpi-unis" class="val">—</div>
+				<div class="desc">Registered Universities</div>
+			</div>
+			<div class="kpi verified">
+				<div class="icon"><i class="fas fa-check-circle"></i></div>
+				<div class="label">Issued</div>
+				<div id="kpi-certs" class="val">—</div>
+				<div class="desc">Total Certificates</div>
+			</div>
+			<div class="kpi blacklisted">
+				<div class="icon"><i class="fas fa-ban"></i></div>
+				<div class="label">Blacklisted</div>
+				<div id="kpi-bl" class="val">—</div>
+				<div class="desc">Blocked Institutions</div>
+			</div>
+			<div class="kpi suspicious">
+				<div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
+				<div class="label">Suspicious</div>
+				<div id="kpi-alerts" class="val">—</div>
+				<div class="desc">PDF Not Found</div>
+			</div>
+			<div class="kpi fraud">
+				<div class="icon"><i class="fas fa-times-circle"></i></div>
+				<div class="label">Forgeries</div>
+				<div id="kpi-fraud" class="val">—</div>
+				<div class="desc">Detected Today</div>
+			</div>
+			<div class="kpi">
+				<div class="icon"><i class="fas fa-chart-line"></i></div>
+				<div class="label">Success Rate</div>
+				<div id="kpi-success" class="val">—</div>
+				<div class="desc">Verification Accuracy</div>
+			</div>
+		</div>
+
+		<div class="grid" style="margin-top:24px">
+			<div class="card" style="grid-column:span 8">
+				<div class="hd">
+					<span><i class="fas fa-university"></i></span>
+					<span>Institution Management</span>
+					<div style="margin-left:auto;display:flex;gap:8px">
+						<select id="filterStatus"
+							style="padding:4px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-elevated);color:var(--text-primary)">
+							<option value="">All Institutions</option>
+							<option value="active">Active Only</option>
+							<option value="blacklisted">Blacklisted Only</option>
+						</select>
+						<button id="addUniversityBtn" class="primary"
+							style="padding:8px 14px;font-size:12px;display:inline-flex;align-items:center;gap:6px;">
+							<span style="font-size:14px;">➕</span>
+							<span>Add University</span>
+						</button>
+					</div>
+				</div>
+				<div class="bd">
+					<div class="table-wrap">
+						<table id="unisTbl">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Institution Name</th>
+									<th>Email</th>
+									<th>Blockchain Address</th>
+									<th>Status</th>
+									<th>Certificates</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+
+			<div class="card" style="grid-column:span 4">
+				<div class="hd">
+					<span>🚨</span>
+					<span>Security Alerts</span>
+					<div style="margin-left:auto">
+						<span id="alertsCount" class="pill">Live</span>
+					</div>
+				</div>
+				<div class="bd">
+					<div class="table-wrap">
+						<table id="alertsTbl">
+							<thead>
+								<tr>
+									<th>Time</th>
+									<th>Type</th>
+									<th>Details</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+					<div class="stats-grid" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+						<div>
+							<div class="stat-item"><span class="muted">Not Found</span><span
+									id="alert-not-found">0</span></div>
+							<div class="stat-item"><span class="muted">Hash Mismatches</span><span
+									id="alert-mismatch">0</span></div>
+						</div>
+						<div>
+							<div class="stat-item"><span class="muted">Revoked Certs</span><span
+									id="alert-revoked">0</span></div>
+							<div class="stat-item"><span class="muted">PDF Forgeries</span><span
+									id="alert-pdf-fraud">0</span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="grid" style="margin-top:20px">
+			<div class="card" style="grid-column:span 6">
+				<div class="hd"><span>📈</span><span>Live System Analytics</span>
+					<div style="margin-left:auto"><span id="connectionStatus" class="pill active"><i
+								class="fas fa-circle" style="color: var(--success);"></i> Live</span></div>
+				</div>
+				<div class="bd">
+					<div class="stats-grid">
+						<div>
+							<div class="stat-item"><span>Daily Certificates</span><span id="daily-certificates">—</span>
+							</div>
+							<div class="stat-item"><span>Weekly Growth</span><span id="weekly-growth">—</span></div>
+							<div class="stat-item"><span>Top Institution</span><span id="top-institution">—</span></div>
+						</div>
+						<div>
+							<div class="stat-item"><span>Avg Response Time</span><span id="avg-response">0.8s</span>
+							</div>
+							<div class="stat-item"><span>System Uptime</span><span id="system-uptime">99.9%</span></div>
+							<div class="stat-item"><span>OCR Accuracy</span><span id="ocr-accuracy">94.2%</span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="card" style="grid-column:span 6">
+				<div class="hd"><span>⚡</span><span>Live Activity Stream</span>
+					<div style="margin-left:auto"><button onclick="clearActivityStream()"
+							style="font-size:11px;padding:4px 8px">Clear</button></div>
+				</div>
+				<div class="bd">
+					<div id="activityStream"
+						style="max-height:240px;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px">
+						<div class="activity-item" style="padding:4px 0;color:var(--text-muted);font-size:12px">🔄
+							Connecting to live stream...</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="card" style="margin-top:20px">
+			<div class="hd"><span><i class="fas fa-clipboard-list"></i></span><span>Recent Activity (24h)</span>
+				<div style="margin-left:auto"><button onclick="loadRecentActivity()"
+						style="font-size:11px;padding:4px 8px">🔄 Refresh</button></div>
+			</div>
+			<div class="bd">
+				<div id="recentActivity" style="max-height:200px;overflow-y:auto">
+					<div style="text-align:center;color:var(--text-muted);padding:20px">Loading recent activity...</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		const $ = (s, el = document) => el.querySelector(s);
+		let eventSource = null; let refreshInterval = null;
+		async function json(url, opts) { const r = await fetch(url, Object.assign({ headers: { 'Accept': 'application/json' } }, opts)); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+		async function loadAlerts() { try { const alerts = await json('/admin/alerts?limit=50'); renderAlerts(alerts); } catch (e) { console.error('Failed to load alerts:', e); } }
+		function renderAlerts(alerts) { const tbody = document.querySelector('#alertsTbl tbody'); tbody.innerHTML = ''; alerts.slice(0, 10).forEach(a => { const tr = document.createElement('tr'); const details = typeof a.details === 'string' ? a.details : JSON.stringify(a.details); const timeStr = new Date(a.created_at).toLocaleString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); tr.innerHTML = `<td class="muted" style="font-size:11px">${timeStr}</td><td><span class="alert-type ${a.type}">${a.type.replace('_', ' ')}</span></td><td class="mono" style="font-size:10px;max-width:200px;overflow:hidden;text-overflow:ellipsis" title="${details}">${details.substring(0, 40)}${details.length > 40 ? '...' : ''}</td>`; tbody.appendChild(tr); }); }
+		async function loadKpis() { try { const s = await json('/admin/stats'); $('#kpi-unis').textContent = s.universities ?? '0'; $('#kpi-certs').textContent = s.certificates ?? '0'; $('#kpi-bl').textContent = s.blacklisted ?? '0'; $('#kpi-alerts').textContent = s.alertCounts?.pdf_forgeries ?? '0'; $('#kpi-fraud').textContent = s.alertCounts?.forgeries_today ?? '0'; $('#kpi-success').textContent = (s.successRate ?? '0') + '%'; $('#daily-certificates').textContent = s.dailyCertificates ?? '0'; $('#weekly-growth').textContent = (s.weeklyGrowth ?? '0') + '%'; $('#top-institution').textContent = (s.topInstitution ?? 'N/A') + ` (${s.topInstitutionCount ?? 0})`; document.getElementById('alert-not-found').textContent = s.alertCounts?.not_found ?? '0'; document.getElementById('alert-mismatch').textContent = s.alertCounts?.mismatch ?? '0'; document.getElementById('alert-revoked').textContent = s.alertCounts?.revoked ?? '0'; document.getElementById('alert-pdf-fraud').textContent = s.alertCounts?.pdf_forgeries ?? '0'; document.getElementById('alertsCount').textContent = `${s.totalAlerts ?? 0} alerts`; } catch (e) { console.error('Failed to load KPIs:', e); } }
+		function startAlertStream() { if (eventSource) eventSource.close(); eventSource = new EventSource('/api/alerts/stream'); const activityStream = document.getElementById('activityStream'); eventSource.onopen = () => { updateConnectionStatus('online'); }; eventSource.onmessage = (event) => { try { const data = JSON.JSON.parse(event.data); if (data.type === 'heartbeat') return; let icon = '<i class="fas fa-clipboard-list"></i>'; if (data.type === 'certificate_issued') icon = '<i class="fas fa-certificate"></i>'; else if (data.type === 'university_created') icon = '<i class="fas fa-university"></i>'; else if (data.type === 'alert') icon = '<i class="fas fa-exclamation-triangle"></i>'; const activityItem = document.createElement('div'); activityItem.className = 'activity-item'; activityItem.innerHTML = `<span class="activity-icon">${icon}</span><span class="activity-text">${data.message}</span><span class="activity-time">${new Date(data.ts).toLocaleTimeString()}</span>`; if (activityStream.firstChild) activityStream.insertBefore(activityItem, activityStream.firstChild); else activityStream.appendChild(activityItem); while (activityStream.children.length > 20) { activityStream.removeChild(activityStream.lastChild); } loadKpis(); if (data.type === 'alert') { try { const tbody = document.querySelector('#alertsTbl tbody'); const tr = document.createElement('tr'); const now = new Date(data.ts || Date.now()); const timeStr = now.toLocaleString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); const details = typeof data.data?.details === 'string' ? data.data.details : JSON.stringify(data.data?.details || {}); const alertType = (data.data?.type || 'alert').toString(); tr.innerHTML = `<td class="muted" style="font-size:11px">${timeStr}</td><td><span class="alert-type ${alertType}">${alertType.replace('_', ' ')}</span></td><td class="mono" style="font-size:10px;max-width:200px;overflow:hidden;text-overflow:ellipsis" title="${details}">${details.substring(0, 40)}${details.length > 40 ? '...' : ''}</td>`; if (tbody.firstChild) tbody.insertBefore(tr, tbody.firstChild); else tbody.appendChild(tr); while (tbody.children.length > 10) { tbody.removeChild(tbody.lastChild); } } catch (e) { console.error('Failed to add alert to table:', e); } } } catch (e) { console.error('Failed to parse alert stream data:', e); } }; eventSource.onerror = () => { updateConnectionStatus('offline'); }; }
+		function updateConnectionStatus(status) { const statusEl = document.getElementById('connectionStatus'); if (status === 'online') { statusEl.innerHTML = '<i class="fas fa-circle" style="color:var(--success);"></i> Live'; statusEl.className = 'pill active'; } else { statusEl.innerHTML = '<i class="fas fa-circle" style="color:var(--error);"></i> Offline'; statusEl.className = 'pill'; statusEl.style.background = 'var(--error)'; statusEl.style.color = '#fff'; } }
+		window.clearActivityStream = function () { document.getElementById('activityStream').innerHTML = '<div class="activity-item"><span class="activity-icon"><i class="fas fa-broom"></i></span><span class="activity-text">Activity stream cleared</span></div>'; };
+		function startDataRefresh() { refreshInterval = setInterval(() => { Promise.all([loadKpis(), loadAlerts()]).catch(e => console.error('Auto-refresh failed:', e)); }, 60000); }
+		window.refreshData = async function () { try { await Promise.all([loadKpis(), loadUnis(), loadAlerts(), loadRecentActivity()]); alert('All data refreshed successfully!'); } catch (e) { alert('Failed to refresh data: ' + e.message); } };
+		(async function initPhase1() { try { await Promise.all([loadKpis(), loadAlerts()]); } catch (e) { updateConnectionStatus('offline'); } })();
+		window.addEventListener('beforeunload', () => { if (eventSource) eventSource.close(); if (refreshInterval) clearInterval(refreshInterval); });
+		(function () {
+			const logoutBtn = document.getElementById('logoutBtn'); if (logoutBtn) { logoutBtn.addEventListener('click', () => { if (!confirm('Are you sure you want to logout?')) return;['authToken', 'authRole', 'adminInfo', 'uniToken', 'uniInfo', 'universityInfo'].forEach(k => localStorage.removeItem(k)); window.location.href = '/login.html'; }); }
+			async function loadUnis() { try { allUnis = await json('/admin/universities'); renderUnis(allUnis); } catch (e) { console.error('Failed to load universities:', e); } }
+			function renderUnis(list) { const tbody = document.querySelector('#unisTbl tbody'); tbody.innerHTML = ''; list.forEach(u => { const tr = document.createElement('tr'); tr.innerHTML = `<td class="mono">${u.id}</td><td><div style="font-weight:500">${u.name}</div><div class="muted" style="font-size:11px">Created: ${new Date(u.created_at).toLocaleDateString()}</div></td><td class="muted">${u.email}</td><td class="mono">${(u.public_address || '').slice(0, 8)}...${(u.public_address || '').slice(-6)}</td><td>${u.blacklisted ? '<span class="pill blacklisted"><i class="fas fa-ban"></i> Blacklisted</span>' : '<span class="pill active"><i class="fas fa-check-circle"></i> Active</span>'}</td><td class="muted">${u.certificate_count} certs</td><td class="row-actions">${u.blacklisted ? `<button data-act="unbl" data-id="${u.id}" title="Remove from blacklist">Unblacklist</button>` : `<button class="warn" data-act="bl" data-id="${u.id}" title="Add to blacklist">Blacklist</button>`}</td>`; tbody.appendChild(tr); }); }
+			let allUnis = []; document.getElementById('search').addEventListener('input', e => { const q = e.target.value.toLowerCase(); renderUnis(allUnis.filter(u => (u.name + u.email + (u.public_address || '')).toLowerCase().includes(q))); }); document.getElementById('filterStatus').addEventListener('change', e => { const status = e.target.value; let filtered = allUnis; if (status === 'active') filtered = allUnis.filter(u => !u.blacklisted); else if (status === 'blacklisted') filtered = allUnis.filter(u => u.blacklisted); renderUnis(filtered); }); const addUniversityBtn = document.getElementById('addUniversityBtn'); if (addUniversityBtn) { addUniversityBtn.addEventListener('click', () => { window.location.href = 'admin-register-university.html'; }); }
+			document.getElementById('unisTbl').addEventListener('click', async (e) => { const btn = e.target.closest('button'); if (!btn) return; const id = btn.getAttribute('data-id'); const act = btn.getAttribute('data-act'); try { if (act === 'bl') { const reason = prompt('Enter reason for blacklisting (min 10 chars)'); if (!reason || reason.trim().length < 10) { alert('Reason required (min 10 chars)'); return; } if (!confirm('Blacklist institution with reason:\n' + reason.trim() + '?')) return; await json(`/admin/universities/${id}/blacklist`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason: reason.trim() }) }); } else if (act === 'unbl') { if (!confirm('Remove from blacklist?')) return; await json(`/admin/universities/${id}/blacklist`, { method: 'DELETE' }); } await Promise.all([loadKpis(), loadUnis()]); } catch (err) { alert('Action failed: ' + err.message); } });
+			async function loadRecentActivity() { try { const activities = await json('/api/recent-activity'); const container = document.getElementById('recentActivity'); if (!activities.length) { container.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:20px">No recent activity in last 24h</div>'; return; } container.innerHTML = ''; activities.forEach(a => { const item = document.createElement('div'); item.className = 'recent-activity-item ' + a.activity_type; let icon = '📋', message = 'Activity'; const timeStr = new Date(a.created_at).toLocaleString(); if (a.activity_type === 'university_created') { icon = '🏫'; message = `New institution registered: ${a.name}`; } else if (a.activity_type === 'certificate_issued') { icon = '📜'; message = `Certificate "${a.title}" issued for ${a.name} by ${a.university_name}`; } else if (a.activity_type === 'university_blacklisted') { icon = '⛔'; message = `Institution blacklisted: ${a.name}${a.blacklist_reason ? ' - ' + a.blacklist_reason : ''}`; } item.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">${icon}</span><div style="flex:1"><div style="font-weight:500;font-size:13px">${message}</div><div style="color:var(--text-muted);font-size:11px">${timeStr}</div></div></div>`; container.appendChild(item); }); } catch (e) { document.getElementById('recentActivity').innerHTML = '<div style="text-align:center;color:var(--error);padding:20px">Failed to load recent activity</div>'; } }
+			window.loadRecentActivity = loadRecentActivity; (async function init() { try { await Promise.all([loadKpis(), loadUnis(), loadAlerts(), loadRecentActivity()]); startAlertStream(); startDataRefresh(); } catch (e) { updateConnectionStatus('offline'); } })(); window.addEventListener('beforeunload', () => { if (eventSource) eventSource.close(); if (refreshInterval) clearInterval(refreshInterval); });
+		})();
+	</script>
+</body>
+
+</html>

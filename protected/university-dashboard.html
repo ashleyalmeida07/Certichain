@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>University Dashboard - VeriCert</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+		/* Replaced glassmorphism variables with government-grade flat design colors */
+		:root {
+			--primary: #003366;
+			--primary-light: #004080;
+			--secondary: #138808;
+			--accent: #007BFF;
+			--background: #ffffff;
+			--surface: #f5f6fa;
+			--surface-elevated: #ffffff;
+			--text-primary: #1a1a1a;
+			--text-secondary: #666666;
+			--text-muted: #999999;
+			--border: #e0e0e0;
+			--border-light: #f0f0f0;
+			--success: #138808;
+			--warning: #ff9800;
+			--error: #d32f2f;
+			--shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+			--shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.15);
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			background: var(--background);
+			color: var(--text-primary);
+			line-height: 1.6;
+			min-height: 100vh;
+		}
+
+		/* Replaced glassmorphism navbar with flat government-style header */
+		.navbar {
+			background: var(--primary);
+			color: white;
+			padding: 1rem 2rem;
+			box-shadow: var(--shadow);
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+		}
+
+		.nav-container {
+			max-width: 1400px;
+			margin: 0 auto;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.nav-brand {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-size: 1.5rem;
+			font-weight: 700;
+			color: white;
+		}
+
+		.nav-brand::before {
+			content: '🏛️';
+			font-size: 2rem;
+		}
+
+		.nav-links {
+			display: flex;
+			gap: 2rem;
+			list-style: none;
+		}
+
+		.nav-links a {
+			text-decoration: none;
+			color: white;
+			font-weight: 500;
+			padding: 0.5rem 1rem;
+			border-radius: 4px;
+			transition: background-color 0.2s ease;
+		}
+
+		.nav-links a:hover {
+			background: rgba(255, 255, 255, 0.1);
+		}
+
+		.nav-controls {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		.btn {
+			padding: 0.75rem 1.5rem;
+			font-size: 0.9rem;
+			font-weight: 600;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			text-transform: none;
+			letter-spacing: normal;
+		}
+
+		.btn-primary {
+			background: var(--primary);
+			color: white;
+		}
+
+		.btn-primary:hover {
+			background: var(--primary-light);
+		}
+
+		.btn-success {
+			background: var(--success);
+			color: white;
+		}
+
+		.btn-success:hover {
+			background: #0f6b06;
+		}
+
+		.btn-danger {
+			background: var(--error);
+			color: white;
+		}
+
+		.btn-danger:hover {
+			background: #b71c1c;
+		}
+
+		.btn:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+		}
+
+		/* Replaced animated hero with clean government-style header */
+		.hero {
+			background: var(--surface);
+			padding: 3rem 2rem;
+			text-align: center;
+			border-bottom: 1px solid var(--border);
+		}
+
+		.hero-content {
+			max-width: 800px;
+			margin: 0 auto;
+		}
+
+		.hero h1 {
+			font-size: 2.5rem;
+			font-weight: 700;
+			color: var(--primary);
+			margin-bottom: 1rem;
+		}
+
+		.hero p {
+			font-size: 1.1rem;
+			color: var(--text-secondary);
+			margin-bottom: 0;
+		}
+
+		.government-header {
+			background: var(--surface);
+			padding: 1rem 2rem;
+			border-bottom: 1px solid var(--border);
+			text-align: center;
+		}
+
+		.government-emblem {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 1rem;
+			margin-bottom: 0.5rem;
+		}
+
+		.emblem-icon {
+			width: 48px;
+			height: 48px;
+			background: var(--primary);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 1.5rem;
+		}
+
+		.government-title {
+			font-size: 1.5rem;
+			font-weight: 700;
+			color: var(--primary);
+			margin: 0;
+		}
+
+		.government-subtitle {
+			font-size: 0.9rem;
+			color: var(--text-secondary);
+			margin: 0;
+		}
+
+		.dashboard {
+			padding: 2rem;
+			max-width: 1400px;
+			margin: 0 auto;
+		}
+
+		.dashboard-header {
+			text-align: center;
+			margin-bottom: 2rem;
+		}
+
+		.dashboard-header h2 {
+			font-size: 2rem;
+			font-weight: 700;
+			color: var(--primary);
+			margin-bottom: 1rem;
+		}
+
+		.user-info {
+			background: var(--surface-elevated);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			padding: 1.5rem;
+			margin-bottom: 2rem;
+			text-align: center;
+			max-width: 600px;
+			margin-left: auto;
+			margin-right: auto;
+			box-shadow: var(--shadow);
+		}
+
+		/* Replaced glassmorphism cards with flat government-style cards */
+		.grid {
+			display: grid;
+			gap: 2rem;
+			grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+		}
+
+		.card {
+			background: var(--surface-elevated);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			box-shadow: var(--shadow);
+			padding: 2rem;
+			transition: box-shadow 0.2s ease;
+		}
+
+		.card:hover {
+			box-shadow: var(--shadow-elevated);
+		}
+
+		.card h3 {
+			color: var(--primary);
+			font-size: 1.4rem;
+			font-weight: 700;
+			margin-bottom: 1.5rem;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.certificate-card h3::before {
+			content: '📜';
+			font-size: 1.5rem;
+		}
+
+		.bulk-card h3::before {
+			content: '📚';
+			font-size: 1.5rem;
+		}
+
+		.wallet-card h3::before {
+			content: '💳';
+			font-size: 1.5rem;
+		}
+
+		form {
+			display: grid;
+			gap: 1.5rem;
+		}
+
+		.form-group {
+			position: relative;
+		}
+
+		.form-group label {
+			display: block;
+			font-weight: 600;
+			color: var(--text-primary);
+			margin-bottom: 0.5rem;
+			font-size: 0.9rem;
+		}
+
+		.form-group input {
+			width: 100%;
+			padding: 0.75rem;
+			font-size: 1rem;
+			border: 1px solid var(--border);
+			border-radius: 4px;
+			background: var(--background);
+			color: var(--text-primary);
+			transition: border-color 0.2s ease;
+		}
+
+		.form-group input:focus {
+			outline: none;
+			border-color: var(--primary);
+		}
+
+		.form-group input::placeholder {
+			color: var(--text-muted);
+		}
+
+		/* Replaced animated file upload with clean government-style upload area */
+		.file-upload {
+			border: 2px dashed var(--border);
+			border-radius: 8px;
+			padding: 2rem;
+			text-align: center;
+			transition: border-color 0.2s ease;
+			cursor: pointer;
+			background: var(--surface);
+		}
+
+		.file-upload:hover {
+			border-color: var(--primary);
+		}
+
+		.file-upload.dragover {
+			border-color: var(--primary);
+			background: rgba(0, 51, 102, 0.05);
+		}
+
+		/* Replaced glassmorphism wallet display with flat design */
+		.wallet-display {
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			padding: 1.5rem;
+			margin-bottom: 1rem;
+		}
+
+		.wallet-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 1rem;
+			padding: 0.75rem;
+			background: var(--background);
+			border: 1px solid var(--border-light);
+			border-radius: 4px;
+		}
+
+		.wallet-item:last-child {
+			margin-bottom: 0;
+		}
+
+		.wallet-label {
+			color: var(--text-secondary);
+			font-size: 0.9rem;
+			font-weight: 500;
+		}
+
+		.wallet-value {
+			color: var(--success);
+			font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+			font-size: 0.9rem;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.copy-btn {
+			background: none;
+			border: none;
+			color: var(--success);
+			cursor: pointer;
+			padding: 4px;
+			border-radius: 4px;
+			transition: background-color 0.2s ease;
+		}
+
+		.copy-btn:hover {
+			background: rgba(19, 136, 8, 0.1);
+		}
+
+		.progress-container {
+			margin-top: 1rem;
+		}
+
+		.progress-bar {
+			height: 8px;
+			background: var(--border-light);
+			border-radius: 4px;
+			overflow: hidden;
+		}
+
+		.progress-fill {
+			height: 100%;
+			background: var(--primary);
+			width: 0%;
+			transition: width 0.3s ease;
+		}
+
+		.toast {
+			position: fixed;
+			top: 20px;
+			right: 20px;
+			padding: 1rem 1.5rem;
+			border-radius: 4px;
+			color: white;
+			font-weight: 500;
+			z-index: 1001;
+			transform: translateX(400px);
+			transition: transform 0.3s ease;
+		}
+
+		.toast.show {
+			transform: translateX(0);
+		}
+
+		.toast.success {
+			background: var(--success);
+		}
+
+		.toast.error {
+			background: var(--error);
+		}
+
+		/* Replaced animated about section with clean government-style section */
+		.about {
+			padding: 3rem 2rem;
+			background: var(--surface);
+			border-top: 1px solid var(--border);
+		}
+
+		.about-content {
+			max-width: 1200px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		.about h2 {
+			font-size: 2rem;
+			font-weight: 700;
+			margin-bottom: 1rem;
+			color: var(--primary);
+		}
+
+		.features {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 2rem;
+			margin-top: 2rem;
+		}
+
+		.feature {
+			background: var(--surface-elevated);
+			border: 1px solid var(--border);
+			padding: 2rem;
+			border-radius: 8px;
+			text-align: center;
+			box-shadow: var(--shadow);
+		}
+
+		.feature-icon {
+			font-size: 2.5rem;
+			margin-bottom: 1rem;
+		}
+
+		.footer {
+			background: var(--primary);
+			color: white;
+			padding: 2rem;
+		}
+
+		.footer-content {
+			max-width: 1200px;
+			margin: 0 auto;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 2rem;
+		}
+
+		.footer-section h3 {
+			margin-bottom: 1rem;
+			color: white;
+		}
+
+		.footer-bottom {
+			text-align: center;
+			margin-top: 2rem;
+			padding-top: 2rem;
+			border-top: 1px solid rgba(255, 255, 255, 0.2);
+			color: rgba(255, 255, 255, 0.8);
+		}
+
+		/* Mobile responsiveness */
+		@media (max-width: 768px) {
+			.nav-links {
+				display: none;
+			}
+
+			.hero h1 {
+				font-size: 2rem;
+			}
+
+			.grid {
+				grid-template-columns: 1fr;
+				gap: 1.5rem;
+			}
+
+			.card {
+				padding: 1.5rem;
+			}
+
+			.navbar {
+				padding: 1rem;
+			}
+
+			.hero {
+				padding: 2rem 1rem;
+			}
+
+			.dashboard {
+				padding: 1rem;
+			}
+		}
+
+		/* Accessibility improvements */
+		.sr-only {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+
+		/* Focus indicators */
+		button:focus,
+		input:focus,
+		a:focus {
+			outline: 2px solid var(--primary);
+			outline-offset: 2px;
+		}
+	</style>
+</head>
+
+<body>
+	<nav class="navbar">
+		<div class="nav-container">
+			<div class="nav-brand">University Dashboard</div>
+			<ul class="nav-links">
+				<li><a href="#issue">Issue Certificate</a></li>
+				<li><a href="/legacy.html">Legacy Upload</a></li>
+				<li><a href="#wallet">Wallet</a></li>
+				<li><a href="#about">About</a></li>
+				<li><a href="/verify.html">Verify Certificate</a></li>
+				<li class="mobile-logout" style="display:none;"><button id="mobileLogoutBtn"
+						class="btn btn-danger">Logout</button></li>
+			</ul>
+			<div class="nav-controls">
+				<button class="theme-toggle" id="themeToggle">🌙</button>
+				<button class="btn btn-danger" id="logoutBtn">Logout</button>
+			</div>
+			<div class="hamburger"><span></span><span></span><span></span></div>
+		</div>
+	</nav>
+
+	<section class="hero">
+		<div class="hero-content">
+			<h1>Welcome to the University Digital Certificate Portal</h1>
+			<p>Issue, verify, and manage certificates securely with blockchain technology</p>
+		</div>
+	</section>
+
+	<section class="dashboard" id="dashboard">
+		<div class="dashboard-header">
+			<h2>Dashboard</h2>
+			<div class="user-info">
+				<div id="userInfo"></div>
+			</div>
+		</div>
+		<div class="grid">
+			<div class="card certificate-card" id="issue">
+				<h3>Issue Certificate</h3>
+				<form id="issueForm">
+					<div class="form-group"><label>🎓 PRN Number</label><input name="prn_number" required
+							placeholder="Enter student PRN" /></div>
+					<div class="form-group"><label>🧑‍🎓 Student Name</label><input name="name" required
+							placeholder="Enter student full name" /></div>
+					<div class="form-group"><label>📜 Certificate Title</label><input name="title" required
+							placeholder="Enter certificate title" /></div>
+					<div class="form-group"><label>📘 Subject ID</label><input name="subject_id" required
+							placeholder="Enter subject identifier" /></div>
+					<button type="submit" class="btn btn-primary">Issue Certificate</button>
+				</form>
+				<div style="margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+					<button id="downloadPdf" class="btn btn-success" disabled>Download PDF</button>
+					<span id="downloadHint" style="font-size:.9rem;color:#718096;">Issue a certificate to enable
+						download</span>
+				</div>
+				<div id="txHashBox"
+					style="display:none;margin-top:1rem;background:#1a202c;border-radius:12px;padding:1rem;border:1px solid #2d3748;">
+					<div
+						style="color:#a0aec0;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">
+						Transaction Hash</div>
+					<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+						<code id="txHashValue"
+							style="color:#68d391;font-family:Monaco,monospace;font-size:.8rem;word-break:break-all;flex:1;">...</code>
+						<button id="copyTxHash" class="copy-btn" title="Copy Transaction Hash"
+							style="background:#2d3748;">📋</button>
+					</div>
+					<div id="etherscanLinkWrap" style="margin-top:6px;display:none;">
+						<a id="etherscanTxLink" href="#" target="_blank"
+							style="text-decoration:none;color:#667eea;font-size:.75rem;display:none;">View on Etherscan
+							↗</a>
+					</div>
+				</div>
+			</div>
+			<div class="card bulk-card" id="bulk">
+				<h3>Bulk Issue Certificates</h3>
+				<div class="file-upload" id="fileUpload">
+					<div style="font-size:3rem;margin-bottom:1rem;">📁</div>
+					<p>Drag and drop your CSV/XLSX file here or click to browse</p>
+					<input type="file" id="bulkFile" accept=".csv,.xlsx,.xls" style="display:none;" />
+					<div style="margin-top:1rem;font-size:.9rem;color:#718096;">Required headers: prn_number, name,
+						title, subject_id</div>
+				</div>
+				<div style="margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+					<button id="bulkPreviewBtn" class="btn btn-primary">Preview</button>
+					<button id="bulkStartBtn" class="btn btn-success" disabled>Start Job</button>
+					<a id="bulkTemplate" href="#" download style="color:#667eea;text-decoration:none;">📥 Download
+						Template</a>
+				</div>
+				<div id="bulkPreview"
+					style="display:none;margin-top:1rem;padding:1rem;background:#1a202c;border-radius:8px;color:#68d391;font-family:monospace;font-size:.85rem;max-height:200px;overflow-y:auto;">
+				</div>
+				<div id="bulkProgress" class="progress-container" style="display:none;">
+					<div class="progress-bar">
+						<div id="bulkProgressFill" class="progress-fill"></div>
+					</div>
+					<div id="bulkProgressText" style="margin-top:.5rem;text-align:center;font-size:.9rem;">0/0</div>
+					<div id="bulkDownloadWrap" style="margin-top:1rem;text-align:center;display:none;"><a
+							id="bulkDownload" href="#" class="btn btn-success">📦 Download ZIP</a></div>
+				</div>
+			</div>
+			<div class="card wallet-card" id="wallet">
+				<h3>Your Wallet</h3>
+				<div class="wallet-display" id="walletDisplay">
+					<div class="wallet-item"><span class="wallet-label">Public Address</span>
+						<div class="wallet-value"><span id="walletAddress">Loading...</span><button class="copy-btn"
+								id="copyAddress" title="Copy Address">📋</button></div>
+					</div>
+					<div class="wallet-item"><span class="wallet-label">Balance</span>
+						<div class="wallet-value"><span id="walletBalance">Loading...</span><span
+								style="margin-left:8px;">ETH</span></div>
+					</div>
+					<div class="wallet-item"><span class="wallet-label">Network</span>
+						<div class="wallet-value"><span id="walletNetwork">Sepolia Testnet</span></div>
+					</div>
+				</div>
+				<button id="refreshBalance" class="btn btn-success">🔄 Refresh Balance</button>
+				<div
+					style="margin-top:1rem;padding:1rem;background:rgba(104,211,145,.1);border-radius:8px;border-left:4px solid #68d391;">
+					<div style="font-size:.9rem;color:#4a5568;">💡 Transfer Sepolia testcoins to start issuing
+						certificates</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="about" id="about">
+		<div class="about-content">
+			<h2>About VeriCert</h2>
+			<p style="font-size:1.2rem;color:#718096;margin-bottom:2rem;">Built under Smart India Hackathon 2025, Our
+				project is a blockchain-powered certificate verification system that ensures authenticity, prevents
+				forgery, and provides transparent credential management.</p>
+			<div class="features">
+				<div class="feature">
+					<div class="feature-icon">🔒</div>
+					<h3>Secure & Immutable</h3>
+					<p>Blockchain technology ensures certificates cannot be tampered with or forged.</p>
+				</div>
+				<div class="feature">
+					<div class="feature-icon">⚡</div>
+					<h3>Fast Verification</h3>
+					<p>Instant certificate verification with QR codes and digital signatures.</p>
+				</div>
+				<div class="feature">
+					<div class="feature-icon">🌐</div>
+					<h3>Universal Access</h3>
+					<p>Accessible from anywhere, compatible with all major institutions and employers.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<footer class="footer">
+		<div class="footer-content">
+			<div class="footer-section">
+				<h3>Our Project</h3>
+				<p>Built under Smart India Hackathon 2025, Our revolutionizes certificate verification through
+					blockchain technology and AI-powered forgery detection.</p>
+			</div>
+			<div class="footer-section">
+				<h3>Quick Links</h3>
+				<ul style="list-style:none;line-height:2;">
+					<li><a href="#dashboard" style="color:#a0aec0;text-decoration:none;">Dashboard</a></li>
+					<li><a href="#issue" style="color:#a0aec0;text-decoration:none;">Issue Certificate</a></li>
+					<li><a href="/legacy.html" style="color:#a0aec0;text-decoration:none;">Legacy Upload</a></li>
+					<li><a href="#wallet" style="color:#a0aec0;text-decoration:none;">Wallet</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2025 VeriCert SIH Project. All rights reserved.</p>
+		</div>
+	</footer>
+
+<script>
+// Centralized session management
+function handleSessionExpiry() {
+    showToast('Session expired. Please log in again.', 'error');
+    localStorage.removeItem('uniToken');
+    localStorage.removeItem('uniInfo');
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('universityInfo');
+    setTimeout(() => window.location.href = '/login.html', 1500);
+}
+
+// Enhanced fetch wrapper with automatic session handling
+async function authenticatedFetch(url, options = {}) {
+    const token = localStorage.getItem('uniToken') || localStorage.getItem('authToken');
+    
+    const defaultHeaders = {
+        'Authorization': `Bearer ${token}`,
+        ...options.headers
+    };
+
+    // Don't set Content-Type for FormData
+    if (!(options.body instanceof FormData)) {
+        defaultHeaders['Content-Type'] = 'application/json';
+    }
+
+    const response = await fetch(url, {
+        ...options,
+        headers: defaultHeaders
+    });
+
+    // Handle session expiry globally
+    if (response.status === 401) {
+        handleSessionExpiry();
+        throw new Error('Session expired');
+    }
+
+    return response;
+}
+
+// Toast notification function
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 100);
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            if (document.body.contains(toast)) {
+                document.body.removeChild(toast);
+            }
+        }, 300);
+    }, 3000);
+}
+
+// Theme toggle functionality
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+const navbar = document.querySelector('.navbar');
+const hamburger = document.querySelector('.hamburger');
+
+themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    themeToggle.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+    localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+});
+
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') {
+    body.classList.add('dark');
+    themeToggle.textContent = '☀️';
+}
+
+// Mobile navigation
+if (hamburger) {
+    hamburger.addEventListener('click', () => {
+        navbar.classList.toggle('open');
+    });
+}
+
+document.querySelectorAll('.nav-links a').forEach(a => 
+    a.addEventListener('click', () => navbar.classList.remove('open'))
+);
+
+// Initial authentication check
+const token = localStorage.getItem('uniToken') || localStorage.getItem('authToken');
+const uni = JSON.parse(localStorage.getItem('uniInfo') || localStorage.getItem('universityInfo') || '{}');
+
+if (uni && (uni.forcePasswordChange || uni.force_password_change)) {
+    window.location.replace('/university-change-password.html');
+}
+
+if (!token) {
+    window.location.href = '/login.html';
+}
+
+// Display user info
+if (uni.name) {
+    document.getElementById('userInfo').innerHTML = `<strong>Logged in as:</strong> ${uni.name}<br><small style="color:#718096;">${uni.publicAddress}</small>`;
+}
+
+// Logout functionality
+function performLogout() {
+    localStorage.removeItem('uniToken');
+    localStorage.removeItem('uniInfo');
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('universityInfo');
+    window.location.href = '/login.html';
+}
+
+document.getElementById('logoutBtn')?.addEventListener('click', performLogout);
+document.getElementById('mobileLogoutBtn')?.addEventListener('click', performLogout);
+
+// Utility function to shorten address
+function shortenAddress(address) {
+    if (!address) return 'Loading...';
+    return `${address.slice(0, 6)}...${address.slice(-4)}`;
+}
+
+// Display wallet address
+document.getElementById('walletAddress').textContent = shortenAddress(uni.publicAddress);
+
+// Copy address functionality
+document.getElementById('copyAddress').addEventListener('click', () => {
+    navigator.clipboard.writeText(uni.publicAddress).then(() => {
+        showToast('Address copied to clipboard! ✅');
+    });
+});
+
+// Load balance function with session handling
+async function loadBalance() {
+    const balanceElement = document.getElementById('walletBalance');
+    const networkElement = document.getElementById('walletNetwork');
+    const addressElement = document.getElementById('walletAddress');
+    const refreshBtn = document.getElementById('refreshBalance');
+    
+    refreshBtn.textContent = '🔄 Loading...';
+    refreshBtn.disabled = true;
+    
+    try {
+        const res = await authenticatedFetch('/universities/me/balance');
+        const data = await res.json();
+        
+        if (!res.ok) throw new Error(data.error || 'Failed to load balance');
+        
+        if (data.address) {
+            addressElement.textContent = shortenAddress(data.address);
+        }
+        
+        function formatEth(v) {
+            if (v == null) return '0.0000';
+            const n = Number(v);
+            if (Number.isNaN(n)) return String(v);
+            return n.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+        }
+        
+        balanceElement.textContent = formatEth(data.balanceEther);
+        
+        if (data.network && (data.network.name || data.network.chainId != null)) {
+            const name = data.network.name || 'Network';
+            const cid = data.network.chainId != null ? ` (chainId ${data.network.chainId})` : '';
+            networkElement.textContent = `${name}${cid}`;
+        }
+        
+        showToast('Balance updated successfully');
+    } catch (e) {
+        if (e.message !== 'Session expired') {
+            balanceElement.textContent = 'Error';
+            showToast(e.message, 'error');
+        }
+    } finally {
+        refreshBtn.textContent = '🔄 Refresh Balance';
+        refreshBtn.disabled = false;
+    }
+}
+
+document.getElementById('refreshBalance').addEventListener('click', loadBalance);
+
+// Certificate issuing functionality
+const issueForm = document.getElementById('issueForm');
+const downloadBtn = document.getElementById('downloadPdf');
+const downloadHint = document.getElementById('downloadHint');
+const txHashBox = document.getElementById('txHashBox');
+const txHashValue = document.getElementById('txHashValue');
+const copyTxHashBtn = document.getElementById('copyTxHash');
+const etherscanTxLink = document.getElementById('etherscanTxLink');
+const etherscanLinkWrap = document.getElementById('etherscanLinkWrap');
+let lastIssued = null;
+
+issueForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const submitBtn = issueForm.querySelector('button[type="submit"]');
+    submitBtn.textContent = 'Issuing...';
+    submitBtn.disabled = true;
+    
+    const fd = new FormData(issueForm);
+    
+    try {
+        const res = await authenticatedFetch('/issue', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: fd
+        });
+        
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Issue failed');
+        
+        showToast('Certificate issued successfully! 🎉');
+        
+        if (data.txHash) {
+            txHashValue.textContent = data.txHash;
+            txHashBox.style.display = 'block';
+            etherscanTxLink.href = `https://sepolia.etherscan.io/tx/${data.txHash}`;
+            etherscanLinkWrap.style.display = 'block';
+        } else {
+            txHashBox.style.display = 'none';
+        }
+        
+        issueForm.reset();
+        
+        if (data.pdfBase64) {
+            lastIssued = {
+                pdfBase64: data.pdfBase64,
+                pdfContentType: data.pdfContentType || 'application/pdf',
+                pdfFileName: data.pdfFileName || 'certificate.pdf'
+            };
+            downloadBtn.disabled = false;
+            downloadHint.textContent = '';
+        }
+    } catch (err) {
+        if (err.message !== 'Session expired') {
+            showToast(err.message, 'error');
+        }
+    } finally {
+        submitBtn.textContent = 'Issue Certificate';
+        submitBtn.disabled = false;
+    }
+});
+
+copyTxHashBtn?.addEventListener('click', () => {
+    const hash = txHashValue.textContent.trim();
+    if (!hash || hash === '...') return;
+    navigator.clipboard.writeText(hash).then(() => showToast('Transaction hash copied ✅'));
+});
+
+downloadBtn.addEventListener('click', () => {
+    if (!lastIssued) return;
+    try {
+        const byteCharacters = atob(lastIssued.pdfBase64);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        const blob = new Blob([byteArray], { type: lastIssued.pdfContentType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = lastIssued.pdfFileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('PDF downloaded successfully! 📄');
+    } catch (e) {
+        showToast('Failed to download PDF: ' + e.message, 'error');
+    }
+});
+
+// Bulk upload functionality
+const fileUpload = document.getElementById('fileUpload');
+const bulkFile = document.getElementById('bulkFile');
+
+fileUpload.addEventListener('click', () => bulkFile.click());
+fileUpload.addEventListener('dragover', e => {
+    e.preventDefault();
+    fileUpload.classList.add('dragover');
+});
+fileUpload.addEventListener('dragleave', () => fileUpload.classList.remove('dragover'));
+fileUpload.addEventListener('drop', e => {
+    e.preventDefault();
+    fileUpload.classList.remove('dragover');
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        bulkFile.files = files;
+        bulkFile.dispatchEvent(new Event('change'));
+    }
+});
+
+(function() {
+    const headers = 'prn_number,name,title,subject_id\n';
+    const blob = new Blob([headers], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    document.getElementById('bulkTemplate').href = url;
+})();
+
+const bulkPreviewBtn = document.getElementById('bulkPreviewBtn');
+const bulkStartBtn = document.getElementById('bulkStartBtn');
+const bulkPreview = document.getElementById('bulkPreview');
+const bulkProgress = document.getElementById('bulkProgress');
+const bulkProgressFill = document.getElementById('bulkProgressFill');
+const bulkProgressText = document.getElementById('bulkProgressText');
+const bulkDownloadWrap = document.getElementById('bulkDownloadWrap');
+const bulkDownload = document.getElementById('bulkDownload');
+
+bulkPreviewBtn.addEventListener('click', async () => {
+    if (!bulkFile.files || !bulkFile.files[0]) {
+        showToast('Please choose a CSV or XLSX file', 'error');
+        return;
+    }
+    
+    bulkPreviewBtn.textContent = 'Parsing...';
+    bulkPreviewBtn.disabled = true;
+    bulkPreview.style.display = 'none';
+    bulkStartBtn.disabled = true;
+    
+    try {
+        const fd = new FormData();
+        fd.append('file', bulkFile.files[0]);
+        
+        const res = await authenticatedFetch('/issue/bulk/preview', {
+            method: 'POST',
+            body: fd
+        });
+        
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Preview failed');
+        
+        bulkPreview.style.display = 'block';
+        bulkPreview.textContent = JSON.stringify(data, null, 2);
+        showToast(`${data.total} rows parsed successfully`);
+        bulkStartBtn.disabled = false;
+    } catch (e) {
+        if (e.message !== 'Session expired') {
+            showToast(e.message, 'error');
+        }
+    } finally {
+        bulkPreviewBtn.textContent = 'Preview';
+        bulkPreviewBtn.disabled = false;
+    }
+});
+
+bulkFile.addEventListener('change', () => {
+    if (bulkFile.files && bulkFile.files[0]) bulkPreviewBtn.click();
+});
+
+bulkStartBtn.addEventListener('click', async () => {
+    if (!bulkFile.files || !bulkFile.files[0]) return;
+    
+    bulkStartBtn.textContent = 'Starting...';
+    bulkStartBtn.disabled = true;
+    bulkProgress.style.display = 'block';
+    bulkProgressFill.style.width = '0%';
+    bulkProgressText.textContent = '0/0';
+    bulkDownloadWrap.style.display = 'none';
+    
+    try {
+        const fd = new FormData();
+        fd.append('file', bulkFile.files[0]);
+        
+        const res = await authenticatedFetch('/issue/bulk/start', {
+            method: 'POST',
+            body: fd
+        });
+        
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Start failed');
+        
+        const jobId = data.jobId;
+        showToast('Bulk job started successfully');
+        
+        const timer = setInterval(async () => {
+            try {
+                const sres = await authenticatedFetch(`/issue/bulk/status/${jobId}`);
+                const sdata = await sres.json();
+                
+                if (!sres.ok) throw new Error(sdata.error || 'Status error');
+                
+                const total = sdata.total || 0;
+                const current = sdata.current || 0;
+                const pct = total ? Math.floor(current * 100 / total) : 0;
+                
+                bulkProgressFill.style.width = pct + '%';
+                bulkProgressText.textContent = `${current}/${total}`;
+                
+                if (sdata.status === 'completed') {
+                    clearInterval(timer);
+                    showToast('Bulk job completed! 🎉');
+                    const token = localStorage.getItem('uniToken') || localStorage.getItem('authToken');
+                    const dlToken = encodeURIComponent(token || '');
+                    bulkDownload.href = `/issue/bulk/download/${jobId}?token=${dlToken}`;
+                    bulkDownloadWrap.style.display = 'block';
+                } else if (sdata.status === 'failed') {
+                    clearInterval(timer);
+                    showToast(sdata.error || 'Job failed', 'error');
+                }
+            } catch (e) {
+                clearInterval(timer);
+                if (e.message !== 'Session expired') {
+                    showToast(e.message, 'error');
+                }
+            }
+        }, 2000);
+    } catch (e) {
+        if (e.message !== 'Session expired') {
+            showToast(e.message, 'error');
+        }
+    } finally {
+        bulkStartBtn.textContent = 'Start Job';
+        bulkStartBtn.disabled = false;
+    }
+});
+
+// Initialize the app by loading balance
+loadBalance();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate - VeriCert Portal</title>
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --secondary-blue: #007BFF;
+            --success-green: #138808;
+            --background-white: #ffffff;
+            --background-gray: #f5f6fa;
+            --text-dark: #2c3e50;
+            --text-gray: #6c757d;
+            --border-light: #dee2e6;
+            --shadow-light: rgba(0, 51, 102, 0.1);
+            --danger-red: #dc3545;
+            --warning-yellow: #856404;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--background-gray);
+            min-height: 100vh;
+            line-height: 1.6;
+            padding: 2rem;
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .gov-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: var(--background-white);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            border: 1px solid var(--border-light);
+        }
+
+        .gov-emblem {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .gov-title {
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .gov-subtitle {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            margin-bottom: 2rem;
+        }
+
+        .back-link:hover {
+            color: var(--secondary-blue);
+        }
+
+        .verify-card {
+            background: var(--background-white);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            border: 1px solid var(--border-light);
+        }
+
+        .legacy-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            background: #e3f2fd;
+        }
+
+        .legacy-section h3 {
+            margin: 0 0 1rem;
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+        }
+
+        .legacy-form {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .legacy-form input {
+            flex: 1;
+            min-width: 140px;
+            padding: 10px 14px;
+            border: 2px solid var(--border-light);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .legacy-form input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .legacy-form button {
+            flex: 0 0 auto;
+            width: auto;
+            margin-top: 0;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border-light);
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            background: var(--background-white);
+            position: relative; /* ensure hidden input is confined to box */
+            display: inline-block; /* prevent stretching to full row */
+            width: auto; /* shrink to content */
+        }
+
+        .file-upload.selected {
+            border-color: var(--success-green);
+            background: rgba(19, 136, 8, 0.05);
+        }
+
+        .file-remove-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--danger-red);
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 18px;
+            line-height: 1;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .file-upload.selected .file-remove-btn { display: flex; }
+
+        .file-upload:hover {
+            border-color: var(--primary-blue);
+            background: rgba(0, 51, 102, 0.02);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--primary-blue);
+            background: rgba(0, 51, 102, 0.05);
+        }
+
+        .file-upload-icon {
+            font-size: 3rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        .file-upload-text {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .file-upload-subtext {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        #pdfFile {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1px; /* shrink so it cannot overlay other elements */
+            height: 1px;
+            opacity: 0;
+            pointer-events: none; /* prevent accidental activation when clicking Verify */
+        }
+
+        .btn {
+            padding: 14px 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #002244;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: var(--text-gray);
+        }
+
+        .status-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 6px;
+            background: var(--background-gray);
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .status-container.success {
+            background: #e8f5e8;
+            border-left-color: var(--success-green);
+            color: var(--success-green);
+        }
+
+        .status-container.error {
+            background: #ffebee;
+            border-left-color: var(--danger-red);
+            color: var(--danger-red);
+        }
+
+        .status-container.loading {
+            background: #e3f2fd;
+            border-left-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .status-text {
+            font-size: 1rem;
+            font-weight: 500;
+            white-space: pre-wrap;
+        }
+
+        .details-container {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--background-white);
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            display: none;
+        }
+
+        .details-section {
+            margin-bottom: 2rem;
+        }
+
+        .details-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .details-section h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .hash-item {
+            background: var(--background-gray);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            border: 1px solid var(--border-light);
+        }
+
+        .blockchain-status {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            background: var(--success-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .etherscan-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .etherscan-link:hover {
+            color: var(--secondary-blue);
+            text-decoration: underline;
+        }
+
+        .vc-textarea {
+            width: 100%;
+            height: 120px;
+            padding: 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.85rem;
+            resize: vertical;
+            background: var(--background-gray);
+        }
+
+        .vc-data {
+            background: var(--background-gray);
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border: 1px solid var(--border-light);
+        }
+
+        #legacyStatus {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            display: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 1.75rem;
+            }
+
+            .verify-card {
+                padding: 1.5rem;
+            }
+
+            .file-upload {
+                padding: 2rem 1rem;
+            }
+
+            .legacy-form {
+                flex-direction: column;
+            }
+
+            .legacy-form input {
+                min-width: auto;
+            }
+
+            .blockchain-status {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        button:focus,
+        input:focus,
+        a:focus {
+            outline: 2px solid var(--secondary-blue);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="gov-header">
+            <div class="header">
+                <h1>Certificate Verification Portal</h1>
+                <p>Verify the authenticity of certificates using blockchain technology</p>
+                <a href="/university-dashboard.html" class="back-link">
+                    ← Return to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="verify-card">
+            <div class="legacy-section">
+                <h3>Legacy Certificate Verification</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-gray); font-size: 0.9rem;">
+                    For certificates issued before blockchain implementation, verify using student details.
+                </p>
+                <form id="legacyForm" class="legacy-form">
+                    <input id="legacyName" placeholder="Student Full Name" required />
+                    <input id="legacyTitle" placeholder="Certificate Title" required />
+                    <input id="legacySubject" placeholder="Subject ID" required />
+                    <input id="legacyStudent" placeholder="Student ID (optional)" />
+                    <button type="submit" class="btn btn-primary">Verify Legacy Certificate</button>
+                </form>
+                <div id="legacyStatus" role="alert" aria-live="polite"></div>
+            </div>
+
+            <form id="verifyForm" novalidate>
+                <div class="form-group">
+                    <label for="pdfFile">Modern Certificate PDF</label>
+                    <div class="file-upload-wrapper" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                    <div class="file-upload" role="button" tabindex="0" aria-label="Upload certificate PDF">
+                        <div class="file-upload-icon">📄</div>
+                        <div class="file-upload-text">Click to upload or drag and drop</div>
+                        <div class="file-upload-subtext">PDF files only • Maximum 1MB</div>
+                        <button type="button" class="file-remove-btn" id="fileRemoveBtn" aria-label="Remove selected file">×</button>
+                        <input type="file" id="pdfFile" name="pdf_file" accept=".pdf">
+                    </div>
+                    <span id="fileHint" style="font-size:0.8rem;color:var(--text-gray);max-width:260px;line-height:1.3;">Drag a PDF onto the bordered box only.</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    Verify Certificate
+                </button>
+            </form>
+
+            <div id="status" class="status-container">
+                <div class="status-text">Ready to verify your certificate. Please upload a PDF file or use legacy verification above.</div>
+            </div>
+
+            <div id="detailsContainer" class="details-container">
+                <div class="details-section">
+                    <h3>📊 Certificate Details</h3>
+                    <div id="hashesContainer">
+                        <h4>🔐 Certificate Hashes:</h4>
+                        <div class="hash-item">Hash 1 (PDF before QR): <span id="hash1"></span></div>
+                        <div class="hash-item">Hash 2 (PDF with QR): <span id="hash2"></span></div>
+                    </div>
+                </div>
+
+                <div class="details-section" id="blockchainStatus">
+                    <h3>⛓️ Blockchain Status</h3>
+                    <div class="blockchain-status">
+                        <span class="status-badge" id="bcStatusText"></span>
+                        <a id="etherscanLink" href="#" target="_blank" class="etherscan-link">
+                            🔗 View on Etherscan (Sepolia)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="details-section" id="vcJwtContainer">
+                    <h3>🎫 Verifiable Credential (JWT)</h3>
+                    <textarea id="vcJwt" class="vc-textarea" readonly></textarea>
+                </div>
+
+                <div class="details-section" id="vcDataContainer">
+                    <h3>📋 Credential Subject Data</h3>
+                    <pre id="vcData" class="vc-data"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const fileUpload = document.querySelector('.file-upload');
+    let fileInput = document.getElementById('pdfFile');
+
+        function bindUploadTriggers(){
+            fileUpload.addEventListener('click', uploadZoneClickHandler);
+            fileUpload.addEventListener('keydown', keyHandler);
+        }
+
+        function uploadZoneClickHandler(e){
+            // Ignore clicks on remove button
+            if (e.target.closest('.file-remove-btn')) return;
+            // Ignore clicks originating from inside the form's submit button
+            if (e.target.closest('button[type="submit"]')) return;
+            if (!fileInput.files.length) {
+                // programmatic trigger since input has pointer-events: none
+                fileInput.dispatchEvent(new MouseEvent('click'));
+            }
+        }
+
+        function keyHandler(e){
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (!fileInput.files.length) fileInput.click();
+            }
+        }
+        bindUploadTriggers();
+
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('dragover');
+        });
+
+        fileUpload.addEventListener('dragleave', () => {
+            fileUpload.classList.remove('dragover');
+        });
+
+        fileUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUpload.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type === 'application/pdf') {
+                fileInput.files = files;
+                updateFileDisplay(files[0]);
+            }
+        });
+
+        function attachChangeListener(){
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    const f = e.target.files[0];
+                    if (f.size > 950 * 1024) {
+                        showStatusError('File size exceeds 950KB limit. Please compress your PDF.');
+                        fileInput.value = '';
+                        return;
+                    }
+                    updateFileDisplay(f);
+                }
+            });
+        }
+        attachChangeListener();
+
+        const removeBtn = document.getElementById('fileRemoveBtn');
+
+        function resetFileDisplay(){
+            const uploadText = fileUpload.querySelector('.file-upload-text');
+            const uploadSubtext = fileUpload.querySelector('.file-upload-subtext');
+            uploadText.textContent = 'Click to upload or drag and drop';
+            uploadSubtext.textContent = 'PDF files only • Maximum 1MB';
+            fileUpload.classList.remove('selected');
+            fileInput.value = '';
+        }
+
+        removeBtn.addEventListener('click', (e)=>{
+            e.stopPropagation();
+            resetFileDisplay();
+        });
+
+        function updateFileDisplay(file) {
+            const uploadText = fileUpload.querySelector('.file-upload-text');
+            const uploadSubtext = fileUpload.querySelector('.file-upload-subtext');
+            uploadText.textContent = `Selected: ${file.name}`;
+            uploadSubtext.textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB • Ready for verification`;
+            fileUpload.classList.add('selected');
+        }
+
+        // When user navigates back (bfcache) restore ability to select a new file
+        function recreateFileInput(){
+            const old = fileInput;
+            const newInput = document.createElement('input');
+            newInput.type = 'file';
+            newInput.id = 'pdfFile';
+            newInput.name = 'pdf_file';
+            newInput.accept = '.pdf';
+            newInput.style.position='absolute';
+            newInput.style.left='0';
+            newInput.style.top='0';
+            newInput.style.width='1px';
+            newInput.style.height='1px';
+            newInput.style.opacity='0';
+            newInput.style.pointerEvents='none';
+            // We handle validation manually; avoid native required which auto-triggers picker on submit
+            // Preserve position & classes via wrapper; replace node
+            old.parentNode.replaceChild(newInput, old);
+            fileInput = newInput;
+            attachChangeListener();
+        }
+
+        window.addEventListener('pageshow', () => {
+            // Always recreate the input to avoid stale FileList retained by bfcache
+            recreateFileInput();
+            resetFileDisplay();
+        });
+
+        // Prevent opening the file dialog again when already selected and submit pressed
+        document.getElementById('verifyForm').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget && fileInput.files.length) {
+                e.preventDefault();
+            }
+        }, true);
+
+        function showStatusError(msg){
+            const statusDiv = document.getElementById('status');
+            const statusText = statusDiv.querySelector('.status-text');
+            statusDiv.className = 'status-container error';
+            statusText.textContent = 'Verification Error: ' + msg;
+        }
+
+        const verifyForm = document.getElementById('verifyForm');
+        const submitBtn = verifyForm.querySelector('button[type="submit"]');
+        submitBtn.addEventListener('click', (e)=>{ e.stopPropagation(); });
+
+        verifyForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            console.log('[VERIFY_CLIENT] submit handler triggered');
+            const statusDiv = document.getElementById('status');
+            const statusText = statusDiv.querySelector('.status-text');
+            const f = fileInput.files[0];
+            if (!f) { showStatusError('No file selected for verification.'); return; }
+            if (f.size > 950 * 1024) { showStatusError('File size exceeds maximum limit.'); return; }
+            
+            statusDiv.className = 'status-container loading';
+            statusText.textContent = 'Verifying certificate authenticity on blockchain network...';
+            
+            const formData = new FormData();
+            formData.append('pdf_file', f, f.name || 'certificate.pdf');
+            console.log('[VERIFY_CLIENT] appended file size', f.size);
+            
+            try {
+                console.log('[VERIFY_CLIENT] initiating fetch to /verify');
+                const response = await fetch('/verify', { method: 'POST', body: formData });
+                console.log('[VERIFY_CLIENT] response status', response.status);
+                
+                if (response.redirected) {
+                    window.location.href = response.url;
+                    return;
+                }
+                
+                const result = await response.json();
+                console.log('[VERIFY_CLIENT] result payload', result);
+
+                if (response.ok && result.mode === 'modern' && result.isValid) {
+                    statusDiv.className = 'status-container success';
+                    statusText.textContent = `Certificate Verified Successfully!\n\nStatus: ${result.verificationTier || 'AUTHENTICATED'}\nRedirecting to detailed verification report...`;
+                    const redirectUrl = result.redirect || (() => {
+                        const h = result.hash1 || result.hash2;
+                        if (!h) return null;
+                        return `/certificate-details.html?hash=${encodeURIComponent(h)}${result.ocrVerified ? '&ocr=1' : ''}`;
+                    })();
+                    if (redirectUrl) {
+                        setTimeout(() => window.location.href = redirectUrl, 1500);
+                    } else {
+                        statusText.textContent = 'Certificate verified but detailed report unavailable.';
+                    }
+                    return;
+                }
+
+                if (result.legacy && result.legacy.autoRedirect && result.legacy.redirect) {
+                    statusDiv.className = 'status-container success';
+                    statusText.textContent = 'Legacy certificate identified with high confidence. Redirecting to verification details...';
+                    setTimeout(()=> window.location.href = result.legacy.redirect, 1500);
+                    return;
+                }
+
+                if (result.legacy && Array.isArray(result.legacy.candidates) && result.legacy.candidates.length > 0) {
+                    const top = result.legacy.candidates[0];
+                    statusDiv.className = 'status-container success';
+                    statusText.textContent = `Legacy certificate match found (${(top.score*100).toFixed(0)}% confidence). Redirecting to verification details...`;
+                    const url = `/certificate-details.html?legacyId=${top.id}&legacyScore=${(top.score*100).toFixed(0)}&legacyAuto=1`;
+                    setTimeout(()=> window.location.href = url, 1500);
+                    return; 
+                }
+
+                statusDiv.className = 'status-container error';
+                statusText.textContent = 'Certificate verification failed. The uploaded certificate could not be authenticated in our blockchain network or legacy database.';
+            } catch (error) {
+                statusDiv.className = 'status-container error';
+                statusText.textContent = `Network error during verification:\n${error.message}`;
+            }
+        });
+
+        const legacyForm = document.getElementById('legacyForm');
+        const legacyStatus = document.getElementById('legacyStatus');
+        const legacyName = document.getElementById('legacyName');
+        const legacyTitle = document.getElementById('legacyTitle');
+        const legacySubject = document.getElementById('legacySubject');
+        const legacyStudent = document.getElementById('legacyStudent');
+        
+        legacyForm.addEventListener('submit', async (e)=>{
+            e.preventDefault();
+            const name = (legacyName.value||'').trim();
+            const title = (legacyTitle.value||'').trim();
+            const subject_id = (legacySubject.value||'').trim();
+            const student_id = (legacyStudent.value||'').trim();
+            
+            if(!name || !title || !subject_id){
+                legacyStatus.style.display='block';
+                legacyStatus.style.color='var(--danger-red)';
+                legacyStatus.textContent='Student name, certificate title, and subject ID are required fields.';
+                return;
+            }
+            
+            legacyStatus.style.display='block';
+            legacyStatus.style.color='var(--primary-blue)';
+            legacyStatus.textContent='Searching legacy certificate database...';
+            
+            try {
+                const res = await fetch('/legacy/manual-verify', {
+                    method:'POST',
+                    headers:{ 'Content-Type':'application/json' },
+                    body: JSON.stringify({ name, title, subject_id, student_id })
+                });
+                const data = await res.json();
+                if(!res.ok){ throw new Error(data.error || 'Legacy verification failed'); }
+                if(data.redirect){
+                    legacyStatus.style.color='var(--success-green)';
+                    legacyStatus.textContent='Legacy certificate found and verified! Opening detailed report...';
+                    setTimeout(()=> window.location.href = data.redirect, 1200);
+                } else {
+                    legacyStatus.style.color='var(--danger-red)';
+                    legacyStatus.textContent='No matching legacy certificate found in database.';
+                }
+            } catch(err) {
+                legacyStatus.style.color='var(--danger-red)';
+                legacyStatus.textContent='Verification error: '+err.message;
+            }
+        });
+    </script>
+</body>
+</html>
