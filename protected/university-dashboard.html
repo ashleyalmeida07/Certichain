@@ -396,6 +396,20 @@
 			background: rgba(19, 136, 8, 0.1);
 		}
 
+		#etherscanTxLink {
+			transition: all 0.2s ease !important;
+		}
+
+		#etherscanTxLink:hover {
+			background: #5568d3 !important;
+			transform: translateY(-1px);
+			box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+		}
+
+		#etherscanTxLink:active {
+			transform: translateY(0);
+		}
+
 		.progress-container {
 			margin-top: 1rem;
 		}
@@ -627,10 +641,11 @@
 						<button id="copyTxHash" class="copy-btn" title="Copy Transaction Hash"
 							style="background:#2d3748;">📋</button>
 					</div>
-					<div id="etherscanLinkWrap" style="margin-top:6px;display:none;">
-						<a id="etherscanTxLink" href="#" target="_blank"
-							style="text-decoration:none;color:#667eea;font-size:.75rem;display:none;">View on Etherscan
-							↗</a>
+					<div id="etherscanLinkWrap" style="margin-top:10px;display:none;">
+						<a id="etherscanTxLink" href="#" target="_blank" rel="noopener noreferrer"
+							style="background:#667eea;color:white;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s ease;max-width:fit-content;">
+							🔗 View on Etherscan
+						</a>
 					</div>
 				</div>
 			</div>
@@ -948,6 +963,7 @@ issueForm.addEventListener('submit', async e => {
             txHashValue.textContent = data.txHash;
             txHashBox.style.display = 'block';
             etherscanTxLink.href = `https://sepolia.etherscan.io/tx/${data.txHash}`;
+            etherscanTxLink.style.display = 'inline-block'; // Make link visible
             etherscanLinkWrap.style.display = 'block';
         } else {
             txHashBox.style.display = 'none';
