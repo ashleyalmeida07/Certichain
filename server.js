@@ -206,45 +206,6 @@ const contractABI = [
     }
 ];
 
-const EXPLORER_BY_CHAIN_ID = {
-    1: { name: 'Ethereum Mainnet', baseUrl: 'https://etherscan.io' },
-    11155111: { name: 'Sepolia', baseUrl: 'https://sepolia.etherscan.io' },
-    17000: { name: 'Holesky', baseUrl: 'https://holesky.etherscan.io' },
-    137: { name: 'Polygon', baseUrl: 'https://polygonscan.com' },
-    80002: { name: 'Polygon Amoy', baseUrl: 'https://amoy.polygonscan.com' },
-    56: { name: 'BNB Smart Chain', baseUrl: 'https://bscscan.com' },
-    97: { name: 'BNB Smart Chain Testnet', baseUrl: 'https://testnet.bscscan.com' },
-    42161: { name: 'Arbitrum One', baseUrl: 'https://arbiscan.io' },
-    421614: { name: 'Arbitrum Sepolia', baseUrl: 'https://sepolia.arbiscan.io' },
-    10: { name: 'Optimism', baseUrl: 'https://optimistic.etherscan.io' },
-    11155420: { name: 'Optimism Sepolia', baseUrl: 'https://sepolia-optimism.etherscan.io' },
-    8453: { name: 'Base', baseUrl: 'https://basescan.org' },
-    84532: { name: 'Base Sepolia', baseUrl: 'https://sepolia.basescan.org' }
-};
-
-const normalizeTxHash = (value) => {
-    if (!value || typeof value !== 'string') return null;
-    const cleaned = value.trim();
-    return /^0x[a-fA-F0-9]{64}$/.test(cleaned) ? cleaned : null;
-};
-
-const getExplorerInfo = (chainId, fallbackNetworkName = null) => {
-    const id = Number(chainId);
-    const known = Number.isFinite(id) ? EXPLORER_BY_CHAIN_ID[id] : null;
-    if (known) return { chainId: id, networkName: known.name, explorerBaseUrl: known.baseUrl };
-    return {
-        chainId: Number.isFinite(id) ? id : null,
-        networkName: fallbackNetworkName || null,
-        explorerBaseUrl: null
-    };
-};
-
-const buildExplorerTxUrl = (explorerBaseUrl, txHash) => {
-    const normalized = normalizeTxHash(txHash);
-    if (!explorerBaseUrl || !normalized) return null;
-    return `${explorerBaseUrl}/tx/${normalized}`;
-};
-
 let provider, wallet, contract;
 try {
     if (PROVIDER_URL && SERVER_WALLET_PRIVATE_KEY && CONTRACT_ADDRESS) {
@@ -779,7 +740,7 @@ app.get('/verify/:hash', async (req, res) => {
         const givenHash = req.params.hash;
         // Join with universities to fetch university name
         let rows = (await pool.query(
-            `SELECT c.vc_jwt, c.university_id, u.name AS university_name, u.provider_url, u.contract_address, c.name, c.title, c.student_id, c.subject_id, c.hash1, c.hash2, c.tx_hash
+            `SELECT c.vc_jwt, c.university_id, u.name AS university_name, c.name, c.title, c.student_id, c.subject_id, c.hash1, c.hash2, c.tx_hash
              FROM certificates c
              JOIN universities u ON c.university_id = u.id
              WHERE c.hash1 = $1`,
@@ -788,7 +749,7 @@ app.get('/verify/:hash', async (req, res) => {
         let matchedBy = 'hash1';
         if (!rows.length) {
             rows = (await pool.query(
-                `SELECT c.vc_jwt, c.university_id, u.name AS university_name, u.provider_url, u.contract_address, c.name, c.title, c.student_id, c.subject_id, c.hash1, c.hash2, c.tx_hash
+                `SELECT c.vc_jwt, c.university_id, u.name AS university_name, c.name, c.title, c.student_id, c.subject_id, c.hash1, c.hash2, c.tx_hash
                  FROM certificates c
                  JOIN universities u ON c.university_id = u.id
                  WHERE c.hash2 = $1`,
@@ -823,21 +784,11 @@ app.get('/verify/:hash', async (req, res) => {
         const vcHash2MatchesDB = !!vcHash2 && vcHash2 === dbHash2;
 
         let isRevoked = false;
-        let contractAddress = record.contract_address || null;
-        let chainId = null;
-        let networkName = null;
-        let explorerBaseUrl = null;
+        let contractAddress = null;
         try {
-            const readProvider = new ethers.JsonRpcProvider(record.provider_url);
-            const network = await readProvider.getNetwork().catch(() => null);
-            const explorerInfo = getExplorerInfo(network ? Number(network.chainId) : null, network?.name || null);
-            chainId = explorerInfo.chainId;
-            networkName = explorerInfo.networkName;
-            explorerBaseUrl = explorerInfo.explorerBaseUrl;
-            if (record.contract_address && dbHash2) {
-                const readContract = new ethers.Contract(record.contract_address, contractABI, readProvider);
-                isRevoked = await readContract.isRevoked(dbHash2);
-            }
+            const ctx = await getUniversityContext(Number(record.university_id));
+            contractAddress = ctx.uni.contract_address;
+            isRevoked = await ctx.contract.isRevoked(dbHash2);
         } catch { }
 
         const isConsistent = vcHash1MatchesDB && vcHash2MatchesDB;
@@ -873,10 +824,7 @@ app.get('/verify/:hash', async (req, res) => {
             vcHash2MatchesDB,
             isRevoked,
             contractAddress,
-            txHash: normalizeTxHash(record.tx_hash),
-            chainId,
-            networkName,
-            explorerTxUrl: buildExplorerTxUrl(explorerBaseUrl, record.tx_hash),
+            txHash: record.tx_hash || null,
             requestedHash: givenHash
         });
     } catch (err) {
@@ -1062,9 +1010,6 @@ app.post('/issue', auth, upload.single('base_pdf'), async (req, res) => {
         };
         const vcJwt = await createVerifiableCredentialJwt(vcPayload, ctx.issuerObj);
 
-        const network = await ctx.provider.getNetwork().catch(() => null);
-        const explorerInfo = getExplorerInfo(network ? Number(network.chainId) : null, network?.name || null);
-
         // 8. Store hash2 on blockchain
         let blockchainStatus = 'pending';
         let txHash = null;
@@ -1073,7 +1018,7 @@ app.post('/issue', auth, upload.single('base_pdf'), async (req, res) => {
             const preNonce = await ctx.provider.getTransactionCount(ctx.wallet.address);
             debugChain(ctx, 'tx_before_send', { preBalanceWei: preBal.toString(), preNonce, hash2 });
             const tx = await ctx.contract.storeCredentialHash(hash2);
-            txHash = normalizeTxHash(tx.hash);
+            txHash = tx.hash || null;
             debugChain(ctx, 'tx_submitted', { txHash, gasLimit: tx.gasLimit ? tx.gasLimit.toString() : undefined });
             const receipt = await tx.wait();
             const postBal = await ctx.provider.getBalance(ctx.wallet.address);
@@ -1082,7 +1027,7 @@ app.post('/issue', auth, upload.single('base_pdf'), async (req, res) => {
             let gasCostWei = null;
             try { if (gasUsed && effGasPrice) gasCostWei = (BigInt(gasUsed) * BigInt(effGasPrice)).toString(); } catch {}
             blockchainStatus = 'stored';
-            txHash = txHash || normalizeTxHash(receipt && receipt.transactionHash);
+            txHash = txHash || (receipt && receipt.transactionHash) || null;
             debugChain(ctx, 'tx_mined', { txHash, gasUsed, effGasPrice, gasCostWei, postBalanceWei: postBal.toString(), balanceDeltaWei: (preBal - postBal).toString() });
             console.log(`✅ Hash stored on blockchain: ${hash2} (tx: ${txHash})`);
         } catch (err) {
@@ -1123,9 +1068,6 @@ app.post('/issue', auth, upload.single('base_pdf'), async (req, res) => {
                 hash1,
                 hash2,
                 txHash,
-                chainId: explorerInfo.chainId,
-                networkName: explorerInfo.networkName,
-                explorerTxUrl: buildExplorerTxUrl(explorerInfo.explorerBaseUrl, txHash),
                 universityId: Number(university_id),
                 pdfBase64,
                 pdfContentType: 'application/pdf',

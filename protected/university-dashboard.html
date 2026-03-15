@@ -629,7 +629,7 @@
 					</div>
 					<div id="etherscanLinkWrap" style="margin-top:6px;display:none;">
 						<a id="etherscanTxLink" href="#" target="_blank"
-							style="text-decoration:none;color:#667eea;font-size:.75rem;display:none;">View on Explorer
+							style="text-decoration:none;color:#667eea;font-size:.75rem;display:none;">View on Etherscan
 							↗</a>
 					</div>
 				</div>
@@ -945,20 +945,12 @@ issueForm.addEventListener('submit', async e => {
         showToast('Certificate issued successfully! 🎉');
         
         if (data.txHash) {
-			const normalizedTxHash = String(data.txHash).trim();
-			txHashValue.textContent = normalizedTxHash;
+            txHashValue.textContent = data.txHash;
             txHashBox.style.display = 'block';
-			const explorerTxUrl = data.explorerTxUrl || `https://sepolia.etherscan.io/tx/${normalizedTxHash}`;
-			const explorerLabel = data.networkName ? `View on ${data.networkName} Explorer ↗` : 'View on Explorer ↗';
-			etherscanTxLink.href = explorerTxUrl;
-			etherscanTxLink.textContent = explorerLabel;
-			etherscanTxLink.style.display = 'inline';
-			etherscanLinkWrap.style.display = 'block';
+            etherscanTxLink.href = `https://sepolia.etherscan.io/tx/${data.txHash}`;
+            etherscanLinkWrap.style.display = 'block';
         } else {
             txHashBox.style.display = 'none';
-			etherscanTxLink.href = '#';
-			etherscanTxLink.style.display = 'none';
-			etherscanLinkWrap.style.display = 'none';
         }
         
         issueForm.reset();
