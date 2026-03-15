@@ -25,5 +25,6 @@ services:
       - key: JWT_SECRET
         sync: false
       - key: PUBLIC_BASE_URL
+        value: https://vericert.onrender.com
         sync: false
     healthCheckPath: /healthz
