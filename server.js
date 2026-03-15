@@ -371,7 +371,7 @@ function debugChain(ctx, phase, extra = {}) {
 let issuerDid;
 let issuerObj;
 
-// --- PDF Generation (Node equivalent of the provided Python) ---
+// --- PDF Generation (Professional Certificate Template) ---
 const generateCertificatePdf = async (data) => {
     const {
         university_name = 'University',
@@ -383,13 +383,20 @@ const generateCertificatePdf = async (data) => {
         student_id = 'N/A',
         subject_id = 'N/A',
         certificate_id = 'N/A',
-        certificate_hash = '' // will be hash1 later
+        certificate_hash = ''
     } = data || {};
 
     const A4 = { width: 595, height: 842 };
-    const margin = 72;
-    const titleColor = rgb(0.1, 0.2, 0.6);
-    const textColor = rgb(0, 0, 0);
+    const margin = 50;
+    const innerMargin = 70;
+    
+    // Professional color scheme
+    const primaryBlue = rgb(0.0, 0.35, 0.55);      // #005a8d
+    const lightBlue = rgb(0.94, 0.97, 0.99);       // #f0f5ff
+    const accentGold = rgb(0.8, 0.6, 0.0);         // #cc9900
+    const darkGray = rgb(0.2, 0.2, 0.2);
+    const lightGray = rgb(0.95, 0.95, 0.95);
+    const textColor = rgb(0.1, 0.1, 0.1);
 
     const drawCentered = (page, font, text, size, y, color = textColor) => {
         const width = font.widthOfTextAtSize(text, size);
@@ -397,95 +404,227 @@ const generateCertificatePdf = async (data) => {
         page.drawText(text, { x, y, size, font, color });
     };
 
+    const drawBox = (page, x, y, width, height, color, borderColor = null) => {
+        page.drawRectangle({ x, y, width, height, borderColor, color, borderWidth: borderColor ? 1 : 0 });
+    };
+
     // 1) Build initial certificate without QR to compute hash1
     let doc = await PDFDocument.create();
     let page = doc.addPage([A4.width, A4.height]);
     const font = await doc.embedFont(StandardFonts.Helvetica);
     const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+    const italic = await doc.embedFont(StandardFonts.HelveticaOblique);
+
+    // Background color
+    drawBox(page, 0, 0, A4.width, A4.height, lightBlue);
+
+    // Top decorative bar
+    drawBox(page, 0, A4.height - 8, A4.width, 8, primaryBlue);
 
     let y = A4.height - margin - 10;
 
-    // University name (title)
-    drawCentered(page, bold, university_name, 28, y, titleColor); y -= 40;
-    // Subtitle
-    drawCentered(page, font, 'CERTIFICATE OF COMPLETION', 16, y, textColor); y -= 50;
-    // Body
-    drawCentered(page, font, 'This is to certify that', 14, y, textColor); y -= 30;
-    // Student name prominent
-    drawCentered(page, bold, student_name, 24, y, titleColor); y -= 30;
-    // Lines describing degree + course
-    drawCentered(page, font, 'has successfully completed the requirements for', 14, y, textColor); y -= 24;
-    drawCentered(page, font, `${degree_type} in`, 14, y, textColor); y -= 24;
-    drawCentered(page, bold, `${course_name}`, 14, y, textColor); y -= 40;
+    // Decorative border
+    const borderLeft = margin;
+    const borderRight = A4.width - margin;
+    const borderTop = A4.height - margin - 50;
+    const borderBottom = margin + 150;
+    page.drawRectangle({
+        x: borderLeft,
+        y: borderBottom,
+        width: borderRight - borderLeft,
+        height: borderTop - borderBottom,
+        borderColor: primaryBlue,
+        borderWidth: 2
+    });
 
-    // Details table-like rows (left aligned)
-    const labelX = margin;
-    const valueX = margin + 160;
-    const rowGap = 18;
-    const rows = [
-        ['PRN:', String(student_id)],
-        ['Name:', String(student_name)],
-        ['Title:', String(course_name)],
-        ['Subject ID:', String(subject_id)],
-    ];
-    for (const [label, value] of rows) {
-        page.drawText(label, { x: labelX, y, size: 12, font: bold, color: textColor });
-        page.drawText(value, { x: valueX, y, size: 12, font, color: textColor });
-        y -= rowGap;
-    }
+    y -= 25;
+
+    // University name with styling
+    drawCentered(page, bold, university_name.toUpperCase(), 24, y, primaryBlue);
+    y -= 32;
+
+    // Certificate title
+    drawCentered(page, bold, 'CERTIFICATE OF COMPLETION', 18, y, darkGray);
     y -= 40;
 
-    // Signature area
-    const lineWidth = 180;
-    const leftLineX = margin;
-    const rightLineX = margin + lineWidth + 80;
-    const lineY = y;
-    page.drawLine({ start: { x: leftLineX, y: lineY }, end: { x: leftLineX + lineWidth, y: lineY }, thickness: 1, color: textColor });
-    page.drawLine({ start: { x: rightLineX, y: lineY }, end: { x: rightLineX + lineWidth, y: lineY }, thickness: 1, color: textColor });
-    page.drawText('Authorized Signature', { x: leftLineX + 10, y: lineY - 14, size: 10, font, color: textColor });
-    page.drawText('Date', { x: rightLineX + 10, y: lineY - 14, size: 10, font, color: textColor });
-    page.drawText(university_name, { x: leftLineX + 10, y: lineY - 28, size: 10, font: bold, color: textColor });
-    page.drawText(String(issue_date), { x: rightLineX + 10, y: lineY - 28, size: 10, font: bold, color: textColor });
+    // Legal text
+    drawCentered(page, italic, 'This is to certify that', 12, y, darkGray);
+    y -= 28;
+
+    // Student name - prominent
+    drawCentered(page, bold, student_name.toUpperCase(), 28, y, primaryBlue);
+    y -= 35;
+
+    // Achievement description
+    drawCentered(page, italic, 'has successfully completed the requirements for', 12, y, darkGray);
+    y -= 22;
+    drawCentered(page, font, `${degree_type} in`, 12, y, darkGray);
+    y -= 28;
+    drawCentered(page, bold, course_name, 15, y, primaryBlue);
+    y -= 45;
+
+    // Certificate details section with better formatting
+    const detailsBoxX = innerMargin;
+    const detailsBoxY = y - 80;
+    const detailsBoxWidth = A4.width - (2 * innerMargin);
+    const detailsBoxHeight = 75;
+    
+    drawBox(page, detailsBoxX, detailsBoxY, detailsBoxWidth, detailsBoxHeight, lightGray, primaryBlue);
+
+    const detailRows = [
+        { label: 'PRN:', value: String(student_id) },
+        { label: 'Full Name:', value: String(student_name) },
+        { label: 'Qualification:', value: String(course_name) },
+        { label: 'Subject ID:', value: String(subject_id) }
+    ];
+
+    let detailY = detailsBoxY + detailsBoxHeight - 16;
+    let detailCol = 0;
+
+    for (const detail of detailRows) {
+        const xOffset = detailCol % 2 === 0 ? detailsBoxX + 20 : detailsBoxX + (detailsBoxWidth / 2);
+        page.drawText(detail.label, { x: xOffset, y: detailY, size: 10, font: bold, color: primaryBlue });
+        page.drawText(detail.value, { x: xOffset + 90, y: detailY, size: 10, font, color: darkGray });
+        
+        if (detailCol % 2 === 1) detailY -= 20;
+        detailCol++;
+    }
+
+    y = detailsBoxY - 30;
+
+    // Signature area with two columns
+    const sigLineY = y;
+    const sigLeftX = innerMargin;
+    const sigRightX = innerMargin + (detailsBoxWidth / 2) + 10;
+    const sigLineLength = (detailsBoxWidth / 2) - 40;
+
+    // Left signature block
+    page.drawLine({
+        start: { x: sigLeftX, y: sigLineY },
+        end: { x: sigLeftX + sigLineLength, y: sigLineY },
+        thickness: 1.5,
+        color: primaryBlue
+    });
+    page.drawText('Authorized Signature', { x: sigLeftX, y: sigLineY - 18, size: 9, font: bold, color: darkGray });
+    page.drawText(university_name, { x: sigLeftX, y: sigLineY - 32, size: 9, font: bold, color: primaryBlue });
+
+    // Right signature block (date)
+    page.drawLine({
+        start: { x: sigRightX, y: sigLineY },
+        end: { x: sigRightX + sigLineLength, y: sigLineY },
+        thickness: 1.5,
+        color: primaryBlue
+    });
+    page.drawText('Date', { x: sigRightX, y: sigLineY - 18, size: 9, font: bold, color: darkGray });
+    page.drawText(String(issue_date), { x: sigRightX, y: sigLineY - 32, size: 9, font: bold, color: primaryBlue });
+
+    // Bottom decorative bar
+    drawBox(page, 0, 0, A4.width, 8, accentGold);
 
     const preQrBuffer = await doc.save();
 
-    // 2) Reload and embed QR with explanatory text, using provided or computed hash
+    // 2) Reload and embed QR with professional blockchain verification section
     const doc2 = await PDFDocument.load(preQrBuffer);
     const page2 = doc2.getPages()[0];
     const font2 = await doc2.embedFont(StandardFonts.Helvetica);
     const bold2 = await doc2.embedFont(StandardFonts.HelveticaBold);
 
-    // QR area
-    const qrSize = 108; // ~1.5 inch
-    const qrX = margin;
-    const qrY = 220; // lower area
-    // Embed QR with hash1 (passed via certificate_hash)
+    const primaryBlue2 = rgb(0.0, 0.35, 0.55);
+    const accentGold2 = rgb(0.8, 0.6, 0.0);
+    const darkGray2 = rgb(0.2, 0.2, 0.2);
+    const lightGray2 = rgb(0.98, 0.98, 0.98);
+
+    // QR verification section with styled box
+    const qrSize = 120;
+    const verifyBoxX = margin;
+    const verifyBoxY = 60;
+    const verifyBoxWidth = A4.width - (2 * margin);
+    const verifyBoxHeight = 180;
+
+    // Background section
+    page2.drawRectangle({
+        x: verifyBoxX,
+        y: verifyBoxY,
+        width: verifyBoxWidth,
+        height: verifyBoxHeight,
+        color: lightGray2,
+        borderColor: primaryBlue2,
+        borderWidth: 2
+    });
+
+    // Gold accent line
+    page2.drawRectangle({
+        x: verifyBoxX,
+        y: verifyBoxY + verifyBoxHeight - 3,
+        width: verifyBoxWidth,
+        height: 3,
+        color: accentGold2
+    });
+
+    // Embed QR with hash1
     const hashInQr = data.certificate_hash;
+    const qrX = verifyBoxX + 15;
+    const qrY = verifyBoxY + (verifyBoxHeight - qrSize) / 2;
+
     if (hashInQr) {
         const baseUrl = process.env.PUBLIC_BASE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`;
         const verifyUrl = `${baseUrl}/certificate-details.html?hash=${hashInQr}`;
         const qrDataUrl = await qrcode.toDataURL(verifyUrl);
         const qrBytes = Buffer.from(qrDataUrl.split(',')[1], 'base64');
         const qrImg = await doc2.embedPng(qrBytes);
+
+        // Draw QR code with border
+        page2.drawRectangle({
+            x: qrX - 5,
+            y: qrY - 5,
+            width: qrSize + 10,
+            height: qrSize + 10,
+            color: rgb(1, 1, 1),
+            borderColor: primaryBlue2,
+            borderWidth: 1.5
+        });
         page2.drawImage(qrImg, { x: qrX, y: qrY, width: qrSize, height: qrSize });
 
-        const infoX = qrX + qrSize + 20;
-        const infoY = qrY + qrSize - 14;
-        const lines = [
-            'Blockchain Verification',
+        // Information text next to QR
+        const infoX = qrX + qrSize + 25;
+        const infoY = verifyBoxY + verifyBoxHeight - 25;
+
+        // Title
+        page2.drawText('BLOCKCHAIN VERIFICATION', {
+            x: infoX,
+            y: infoY,
+            size: 11,
+            font: bold2,
+            color: primaryBlue2
+        });
+
+        // Instructions
+        const instructionLines = [
+            'Scan the QR code with any mobile',
+            'device to verify this certificate',
+            'on the blockchain.',
             '',
-            'Scan this QR code to verify',
-            'this certificate on the blockchain.',
-            '',
-            `Hash: ${hashInQr.slice(0, 20)}...`
+            'Certificate Hash:'
         ];
-        let ty = infoY;
-        for (const [idx, line] of lines.entries()) {
-            const f = idx === 0 ? bold2 : font2;
-            const s = idx === 0 ? 12 : 10;
-            page2.drawText(line, { x: infoX, y: ty, size: s, font: f, color: textColor });
-            ty -= (idx === 0 ? 18 : 14);
+
+        let lineY = infoY - 18;
+        for (const line of instructionLines) {
+            const fnt = line === 'Certificate Hash:' ? bold2 : font2;
+            const sz = line === 'Certificate Hash:' ? 9 : 8.5;
+            const col = line === 'Certificate Hash:' ? primaryBlue2 : darkGray2;
+            page2.drawText(line, { x: infoX, y: lineY, size: sz, font: fnt, color: col });
+            lineY -= line === '' ? 10 : 13;
         }
+
+        // Display truncated hash
+        const truncatedHash = hashInQr.slice(0, 28) + '...';
+        page2.drawText(truncatedHash, {
+            x: infoX,
+            y: lineY - 5,
+            size: 7,
+            font: font2,
+            color: rgb(0.4, 0.4, 0.4)
+        });
     }
 
     const postQrBuffer = await doc2.save();
