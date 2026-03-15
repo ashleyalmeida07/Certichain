@@ -1171,8 +1171,15 @@ app.post('/issue', auth, upload.single('base_pdf'), async (req, res) => {
             console.log(`✅ Hash stored on blockchain: ${hash2} (tx: ${txHash})`);
         } catch (err) {
             blockchainStatus = 'error';
-            debugChain(ctx, 'tx_error', { error: err.message, stack: err.stack });
-            console.error('Blockchain storage error:', err);
+            const errorMsg = err.message || String(err);
+            debugChain(ctx, 'tx_error', { error: errorMsg, code: err.code, stack: err.stack });
+            console.error('❌ Blockchain storage error:', errorMsg);
+            if (errorMsg.includes('insufficient funds')) {
+                console.error('   → Wallet lacks SepoliaETH. Fund it at: https://sepolifaucet.xyz');
+                console.error('   → Wallet address:', ctx.wallet.address);
+            } else if (errorMsg.includes('contract')) {
+                console.error('   → Contract error. Verify contract is deployed:', ctx.uni.contract_address);
+            }
         }
 
         // 9. Save to NeonDB
@@ -1201,7 +1208,7 @@ app.post('/issue', auth, upload.single('base_pdf'), async (req, res) => {
             const pdfBufferNode = Buffer.from(finalPdfBuffer);
             const pdfBase64 = pdfBufferNode.toString('base64');
             const pdfFileName = `certificate-${prn_number || 'issued'}.pdf`;
-            res.status(200).json({
+            res.status(blockchainStatus === 'error' ? 206 : 200).json({
                 vcJwt,
                 blockchainStatus,
                 hash1,
@@ -1210,7 +1217,8 @@ app.post('/issue', auth, upload.single('base_pdf'), async (req, res) => {
                 universityId: Number(university_id),
                 pdfBase64,
                 pdfContentType: 'application/pdf',
-                pdfFileName
+                pdfFileName,
+                message: blockchainStatus === 'error' ? 'Certificate created but blockchain storage failed' : 'Certificate issued successfully'
             });
         } else {
             res.setHeader('Content-Disposition', 'attachment; filename=certificate-signed.pdf');

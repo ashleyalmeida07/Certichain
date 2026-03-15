@@ -957,16 +957,21 @@ issueForm.addEventListener('submit', async e => {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Issue failed');
         
-        showToast('Certificate issued successfully! 🎉');
-        
-        if (data.txHash) {
-            txHashValue.textContent = data.txHash;
-            txHashBox.style.display = 'block';
-            etherscanTxLink.href = `https://sepolia.etherscan.io/tx/${data.txHash}`;
-            etherscanTxLink.style.display = 'inline-block'; // Make link visible
-            etherscanLinkWrap.style.display = 'block';
-        } else {
+        if (data.blockchainStatus === 'error') {
+            showToast('Certificate created but blockchain failed - check server logs! ⚠️', 'error');
             txHashBox.style.display = 'none';
+        } else {
+            showToast('Certificate issued successfully! 🎉');
+            
+            if (data.txHash) {
+                txHashValue.textContent = data.txHash;
+                txHashBox.style.display = 'block';
+                etherscanTxLink.href = `https://sepolia.etherscan.io/tx/${data.txHash}`;
+                etherscanTxLink.style.display = 'inline-block'; // Make link visible
+                etherscanLinkWrap.style.display = 'block';
+            } else {
+                txHashBox.style.display = 'none';
+            }
         }
         
         issueForm.reset();
