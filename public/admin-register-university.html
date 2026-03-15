@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register University - VeriCert Admin Portal</title>
+  <style>
+    /* Replaced glassmorphism theme with government-grade flat design */
+    :root {
+      --primary-blue: #003366;
+      --secondary-blue: #007BFF;
+      --success-green: #138808;
+      --background-white: #ffffff;
+      --background-gray: #f5f6fa;
+      --text-dark: #2c3e50;
+      --text-gray: #6c757d;
+      --border-light: #dee2e6;
+      --shadow-light: rgba(0, 51, 102, 0.1);
+      --danger-red: #dc3545;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--background-gray);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 2rem;
+      color: var(--text-dark);
+    }
+
+    /* Replaced glassmorphism container with flat government-style design */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--background-white);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px var(--shadow-light);
+      padding: 3rem;
+      border: 1px solid var(--border-light);
+    }
+
+    /* Added government header with official branding */
+    .gov-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--primary-blue);
+    }
+
+    .gov-emblem {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .gov-info {
+      flex: 1;
+    }
+
+    .gov-title {
+      color: var(--primary-blue);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .gov-subtitle {
+      color: var(--text-gray);
+      font-size: 0.9rem;
+    }
+
+    .back-link {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--secondary-blue);
+    }
+
+    /* Simplified header styling */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .header h2 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      color: var(--text-gray);
+      font-size: 1rem;
+    }
+
+    /* Government-style form design */
+    form {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border-light);
+      border-radius: 6px;
+      background: var(--background-white);
+      transition: border-color 0.2s ease;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+    }
+
+    .form-group input::placeholder {
+      color: var(--text-gray);
+    }
+
+    /* Government-style button design */
+    .btn {
+      padding: 14px 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary-blue);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #002244;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background: var(--text-gray);
+    }
+
+    /* Simplified message styling */
+    .message {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-top: 1.5rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .message.success {
+      background: #e8f5e8;
+      color: var(--success-green);
+      border: 1px solid #c8e6c9;
+    }
+
+    .message.error {
+      background: #ffebee;
+      color: var(--danger-red);
+      border: 1px solid #ffcdd2;
+    }
+
+    /* Government-style result box */
+    .result-box {
+      margin-top: 1.5rem;
+      background: var(--background-gray);
+      border-radius: 6px;
+      padding: 1.5rem;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      white-space: pre-wrap;
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      display: none;
+    }
+
+    .credentials-note {
+      margin-top: 1rem;
+      padding: 12px 16px;
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 6px;
+      color: #856404;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    /* Responsive design improvements */
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+      
+      .container {
+        padding: 2rem 1.5rem;
+        border-radius: 6px;
+      }
+
+      .gov-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+      
+      .header h2 {
+        font-size: 1.5rem;
+      }
+      
+      .form-group input {
+        padding: 10px 14px;
+        font-size: 0.95rem;
+      }
+      
+      .btn {
+        padding: 12px 1.5rem;
+        font-size: 0.95rem;
+      }
+      
+      .result-box {
+        font-size: 0.8rem;
+        padding: 1rem;
+      }
+    }
+
+    /* Accessibility improvements */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    button:focus,
+    input:focus,
+    a:focus {
+      outline: 2px solid var(--secondary-blue);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="gov-header">   
+      <a class="back-link" href="/admin-dashboard.html" aria-label="Return to admin dashboard">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+     Simplified header section 
+    <div class="header">
+      <h2>Register New University</h2>
+      <p>Add a university to the VeriCert certificate verification system</p>
+    </div>
+
+    <form id="adminRegForm">
+      <div class="form-group">
+        <label for="university_id">University ID</label>
+        <input name="university_id" id="university_id" required placeholder="Enter pre-assigned university identifier" />
+      </div>
+      <div class="form-group">
+        <label for="name">University Name</label>
+        <input name="name" id="name" required placeholder="Enter full university name" />
+      </div>
+      <div class="form-group">
+        <label for="email">Official Email Address</label>
+        <input type="email" name="email" id="email" required placeholder="Enter official university email" />
+      </div>
+      <button type="submit" class="btn btn-primary">
+        Register University
+      </button>
+    </form>
+
+     Simplified message and result displays 
+    <div id="msg" class="message" role="alert" aria-live="polite"></div>
+    <div id="result" class="result-box"></div>
+    <div id="note" class="credentials-note">
+      Important: Copy these credentials securely. They will not be displayed again.
+    </div>
+  </div>
+
+  <script>
+    // Auth guard: ensure only logged-in admins can access
+    (function guard(){
+      const token = localStorage.getItem('authToken');
+      const role = localStorage.getItem('authRole');
+      if(!token || role !== 'admin') {
+        window.location.replace('/login.html');
+      }
+    })();
+
+    const form = document.getElementById('adminRegForm');
+    const msg = document.getElementById('msg');
+    const result = document.getElementById('result');
+    const note = document.getElementById('note');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Show loading state
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Registering University...';
+      submitBtn.disabled = true;
+      
+      // Reset displays
+      msg.style.display = 'block';
+      msg.textContent = 'Processing university registration...';
+      msg.className = 'message success';
+      result.style.display = 'none';
+      note.style.display = 'none';
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+      
+      try {
+        const authToken = localStorage.getItem('authToken');
+        if(!authToken){
+          throw new Error('Authentication required');
+        }
+        const res = await fetch('/admin/universities/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+          body: JSON.stringify(payload)
+        });
+        
+        const data = await res.json();
+        
+        if (res.status === 401 || res.status === 403){
+          localStorage.removeItem('authToken');
+          localStorage.removeItem('authRole');
+          msg.textContent = 'Session expired. Redirecting to login...';
+          msg.className = 'message error';
+          setTimeout(()=> window.location.href = '/login.html', 1000);
+          return;
+        }
+        if (!res.ok) throw new Error(data.error || 'Registration failed');
+        
+        // Success state
+        msg.innerHTML = 'University registered successfully. Credentials generated and ready for secure distribution.';
+        msg.className = 'message success';
+        const minimal = { publicAddress: data.publicAddress, tempPassword: data.password };
+        result.innerHTML = `University Credentials:
+
+Public Address: ${minimal.publicAddress}
+Temporary Password: ${minimal.tempPassword}
+
+Important Notes:
+- The temporary password must be changed on first login
+- Provide these credentials securely to the university
+- Credentials will be hidden automatically after 5 minutes
+
+Actions:
+- University can login at: /login.html
+- First login will require password change`;
+        result.style.display='block';
+        note.style.display='block';
+        form.reset();
+        
+        // Auto-hide after 5 minutes
+        setTimeout(()=> { 
+          result.style.display='none'; 
+          note.style.display='none'; 
+          msg.textContent = 'Credentials have been hidden for security.';
+        }, 300000);
+        
+      } catch (err) {
+        // Error state
+        msg.textContent = `Registration failed: ${err.message}`;
+        msg.className = 'message error';
+      } finally {
+        // Reset button
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

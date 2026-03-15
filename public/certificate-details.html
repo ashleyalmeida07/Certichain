@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Certificate Details - VeriCert Portal</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    /* Enhanced Professional Government-Grade Certificate Template */
+    :root {
+      --primary-blue: #00456b;
+      --primary-blue-dark: #002d47;
+      --primary-blue-light: #0d5a8a;
+      --secondary-blue: #0078d4;
+      --success-green: #0f7d00;
+      --success-green-light: #107c10;
+      --background-white: #ffffff;
+      --background-gray: #f3f4f7;
+      --background-light: #fafbfc;
+      --text-dark: #1f2937;
+      --text-gray: #6b7280;
+      --text-light: #9ca3af;
+      --border-light: #e5e7eb;
+      --border-medium: #d1d5db;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+      --danger-red: #d32f2f;
+      --danger-red-light: #f3e5e5;
+      --warning-yellow: #b8860b;
+      --warning-yellow-light: #fef3c7;
+      --gap-xs: 0.5rem;
+      --gap-sm: 1rem;
+      --gap-md: 1.5rem;
+      --gap-lg: 2rem;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      background: linear-gradient(135deg, var(--background-gray) 0%, var(--background-light) 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: var(--gap-lg);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Enhanced government header */
+    .gov-header {
+      text-align: center;
+      margin-bottom: var(--gap-lg);
+      padding: var(--gap-lg);
+      background: var(--background-white);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gov-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-blue) 50%, var(--primary-blue) 100%);
+    }
+
+    .gov-emblem {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+      border-radius: 50%;
+      margin: 0 auto var(--gap-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+      font-weight: bold;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: var(--gap-xs);
+      color: var(--primary-blue);
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      color: var(--text-gray);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* Enhanced card design */
+    .card {
+      background: var(--background-white);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      padding: var(--gap-lg);
+      border: 1px solid var(--border-light);
+      margin-bottom: var(--gap-lg);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card h2 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: var(--gap-md);
+      display: flex;
+      align-items: center;
+      gap: var(--gap-sm);
+      letter-spacing: -0.5px;
+    }
+
+    .card h2::before {
+      content: '🎓';
+      font-size: 2.2rem;
+    }
+
+    /* Enhanced badges */
+    .badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: var(--gap-md);
+      padding-bottom: var(--gap-md);
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .cat-badge {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .cat-success {
+      background: var(--success-green);
+      color: white;
+    }
+
+    .cat-success:hover {
+      background: #0d6200;
+      transform: translateY(-2px);
+    }
+
+    .cat-chain {
+      background: var(--primary-blue);
+      color: white;
+    }
+
+    .cat-chain:hover {
+      background: var(--primary-blue-dark);
+      transform: translateY(-2px);
+    }
+
+    .cat-ocr {
+      background: var(--warning-yellow);
+      color: white;
+    }
+
+    .cat-ocr:hover {
+      background: #8b6914;
+      transform: translateY(-2px);
+    }
+
+    .cat-warning {
+      background: var(--warning-yellow);
+      color: white;
+    }
+
+    .cat-warning:hover {
+      background: #8b6914;
+      transform: translateY(-2px);
+    }
+
+    .cat-danger {
+      background: var(--danger-red);
+      color: white;
+    }
+
+    .cat-danger:hover {
+      background: #b71c1c;
+      transform: translateY(-2px);
+    }
+
+    #ocrBadge {
+      background: var(--success-green);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Enhanced status display */
+    .status {
+      font-size: 1.1rem;
+      margin-bottom: var(--gap-md);
+      font-weight: 600;
+      padding: var(--gap-md);
+      border-radius: 10px;
+      background: #f0f9ff;
+      border-left: 5px solid var(--success-green);
+      border-right: 1px solid var(--border-light);
+      color: var(--text-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Enhanced info boxes */
+    .info-box {
+      border-left: 5px solid;
+      padding: var(--gap-md);
+      border-radius: 10px;
+      margin: var(--gap-md) 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-box strong {
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+
+    .msg-success {
+      border-color: var(--success-green);
+      background: #f0faf0;
+      color: #0d5a00;
+    }
+
+    .msg-chain {
+      border-color: var(--primary-blue);
+      background: #f0f8ff;
+      color: var(--primary-blue);
+    }
+
+    .msg-ocr {
+      border-color: var(--warning-yellow);
+      background: #fffbf0;
+      color: #6b5d00;
+    }
+
+    .msg-warning {
+      border-color: var(--warning-yellow);
+      background: #fffbf0;
+      color: #6b5d00;
+    }
+
+    .msg-danger {
+      border-color: var(--danger-red);
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    /* Enhanced data rows */
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--gap-sm);
+      padding: var(--gap-md);
+      background: var(--background-light);
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      transition: all 0.2s ease;
+    }
+
+    .row:hover {
+      background: var(--background-gray);
+      border-color: var(--border-medium);
+    }
+
+    .label {
+      color: var(--text-gray);
+      font-weight: 700;
+      margin-right: var(--gap-md);
+      min-width: 140px;
+      font-size: 0.95rem;
+      letter-spacing: 0.2px;
+    }
+
+    .value {
+      color: var(--text-dark);
+      font-weight: 500;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .hash {
+      font-family: 'SF Mono', 'Segoe UI Mono', Monaco, 'Cascadia Code', 'Menlo', Consolas, 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: var(--secondary-blue);
+      word-break: break-all;
+      background: rgba(0, 120, 212, 0.08);
+      padding: var(--gap-xs);
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Enhanced loading and error states */
+    #loading {
+      text-align: center;
+      color: var(--text-gray);
+      font-size: 1.1rem;
+      padding: var(--gap-lg);
+      animation: fade-in 0.3s ease;
+    }
+
+    #error {
+      color: var(--danger-red);
+      background: var(--danger-red-light);
+      padding: var(--gap-md);
+      border-radius: 10px;
+      border-left: 5px solid var(--danger-red);
+      margin-bottom: var(--gap-md);
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Enhanced buttons */
+    #actions {
+      display: flex;
+      gap: var(--gap-sm);
+      flex-wrap: wrap;
+      margin-top: var(--gap-lg);
+      padding-top: var(--gap-md);
+      border-top: 2px solid var(--border-light);
+    }
+
+    .btn {
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.3px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:focus {
+      outline: 2px solid var(--secondary-blue);
+      outline-offset: 3px;
+    }
+
+    #downloadPdf {
+      background: var(--primary-blue);
+      color: white;
+    }
+
+    #downloadPdf:hover {
+      background: var(--primary-blue-dark);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    #toggleAdvanced {
+      background: var(--success-green);
+      color: white;
+    }
+
+    #toggleAdvanced:hover {
+      background: #0d5a00;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Enhanced advanced section */
+    #extra {
+      margin-top: var(--gap-lg);
+      padding: var(--gap-lg);
+      background: var(--background-light);
+      border-radius: 12px;
+      border: 2px solid var(--border-light);
+      animation: slide-down 0.3s ease;
+    }
+
+    #extra h3 {
+      color: var(--primary-blue);
+      margin-bottom: var(--gap-md);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    #extra textarea {
+      width: 100%;
+      height: 140px;
+      font-family: 'SF Mono', 'Segoe UI Mono', Monaco, 'Cascadia Code', 'Menlo', Consolas, 'Courier New', monospace;
+      font-size: 0.8rem;
+      background: var(--background-white);
+      color: var(--text-dark);
+      border: 2px solid var(--border-light);
+      border-radius: 8px;
+      padding: var(--gap-sm);
+      resize: vertical;
+      transition: border-color 0.2s ease;
+    }
+
+    #extra textarea:focus {
+      outline: none;
+      border-color: var(--secondary-blue);
+      box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+    }
+
+    #extra pre {
+      background: var(--background-white);
+      color: var(--text-dark);
+      padding: var(--gap-sm);
+      border-radius: 8px;
+      overflow: auto;
+      max-height: 260px;
+      font-size: 0.8rem;
+      border: 2px solid var(--border-light);
+      font-family: 'SF Mono', 'Segoe UI Mono', Monaco, 'Cascadia Code', 'Menlo', Consolas, 'Courier New', monospace;
+      line-height: 1.5;
+    }
+
+    /* Animations */
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slide-down {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive design improvements */
+    @media (max-width: 768px) {
+      body {
+        padding: var(--gap-sm);
+      }
+
+      .header h1 {
+        font-size: 1.8rem;
+      }
+
+      .card {
+        padding: var(--gap-md);
+      }
+
+      .card h2 {
+        font-size: 1.5rem;
+      }
+
+      .row {
+        flex-direction: column;
+        gap: var(--gap-xs);
+      }
+
+      .label {
+        min-width: auto;
+        margin-right: 0;
+        margin-bottom: var(--gap-xs);
+      }
+
+      #actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .badges {
+        justify-content: center;
+      }
+
+      .gov-header {
+        padding: var(--gap-md);
+      }
+    }
+
+    /* Accessibility improvements */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    button:focus,
+    input:focus,
+    a:focus {
+      outline: 2px solid var(--secondary-blue);
+      outline-offset: 2px;
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid black;
+      }
+
+      #actions {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="gov-header">    
+      <div class="header">
+        <h1>Certificate Verification Report</h1>
+        <p>Blockchain-powered certificate authentication system</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Certificate Details</h2>
+      <div class="badges">
+        <span id="categoryBadge" class="cat-badge" style="display:none;"></span>
+        <span id="ocrBadge" style="display:none;">OCR VERIFIED</span>
+      </div>
+      <div id="loading">Loading certificate verification data...</div>
+      <div id="error" style="display:none;" role="alert" aria-live="polite"></div>
+      <div id="certData" style="display:none;"></div>
+      <div id="categoryMessage" style="display:none;" role="alert" aria-live="polite"></div>
+      <div id="extra" style="display:none;">
+         Government-style advanced section 
+      </div>
+      <div id="actions" style="display:none;">
+        <button id="downloadPdf" class="btn">Download Verification Report</button>
+        <button id="toggleAdvanced" class="btn" style="display:none;">Show Advanced Details</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getUrlParams() {
+      const url = new URL(window.location.href);
+      return {
+        hash: url.searchParams.get('hash'),
+        legacyId: url.searchParams.get('legacyId'),
+        ocr: url.searchParams.get('ocr'),
+        tier: url.searchParams.get('tier'),
+        legacyScore: url.searchParams.get('legacyScore'),
+        legacyAuto: url.searchParams.get('legacyAuto')
+      };
+    }
+
+    async function loadCertificate() {
+      const { hash, legacyId, ocr, tier, legacyScore, legacyAuto } = getUrlParams();
+      const loadingEl = document.getElementById('loading');
+      const errorEl = document.getElementById('error');
+      const certData = document.getElementById('certData');
+      const extra = document.getElementById('extra');
+      const badge = document.getElementById('categoryBadge');
+      const msgBox = document.getElementById('categoryMessage');
+      const actions = document.getElementById('actions');
+      const toggleBtn = document.getElementById('toggleAdvanced');
+      const pdfBtn = document.getElementById('downloadPdf');
+
+      const isLegacy = !!legacyId;
+      if (!hash && !legacyId) {
+        loadingEl.style.display = 'none';
+        errorEl.textContent = 'Error: No certificate reference provided. Missing hash or legacy ID parameter.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      try {
+        if (ocr === '1') document.getElementById('ocrBadge').style.display='inline-block';
+
+        let data;
+        if (isLegacy) {
+          const res = await fetch(`/legacy/verify/${encodeURIComponent(legacyId)}`);
+          data = await res.json();
+          if(!res.ok || data.error) throw new Error(data.error || 'Legacy certificate not found in database.');
+        } else {
+          const res = await fetch(`/verify/${hash}`);
+          data = await res.json();
+          if(!res.ok || data.error) throw new Error(data.error || 'Certificate not found or server error.');
+        }
+
+        loadingEl.style.display = 'none';
+
+        // Build UI differently for legacy vs modern
+        if (isLegacy) {
+          // Legacy certificate display
+          const legacyTier = data.tier;
+          let statusMsg = '';
+          switch (legacyTier) {
+            case 'Signed': statusMsg = 'Digitally signed legacy record with DID signature'; break;
+            case 'Hashed': statusMsg = 'Hashed legacy record (signature pending)'; break;
+            case 'DB only': statusMsg = 'Database record only (hashing pending)'; break;
+            case 'Compromised (hash mismatch)': statusMsg = 'Integrity warning: Hash mismatch detected'; break;
+            default: statusMsg = legacyTier || 'Unknown verification status';
+          }
+          const compromised = legacyTier.startsWith('Compromised');
+          
+          // Update heading for legacy
+          const heading = document.querySelector('.card h2');
+          if (heading && !heading.dataset.legacyApplied) {
+            heading.dataset.legacyApplied = '1';
+            heading.innerHTML = 'Certificate Details <span style="font-size:0.65rem;letter-spacing:1px;padding:4px 8px;border-radius:4px;background:var(--primary-blue);color:#fff;vertical-align:middle;">LEGACY</span>';
+          }
+          
+          const autoNote = legacyAuto ? `<div class="info-box msg-chain" style="margin-top:0.5rem;"><strong>Auto-Identified:</strong> This legacy record was matched automatically with ${legacyScore || 'N/A'}% confidence. Please review the details below.</div>` : '';
+          
+          certData.innerHTML = `
+            <div class="status" style="${compromised ? 'background:#ffebee; border-left-color:var(--danger-red); color:var(--danger-red);' : ''}">${compromised ? 'Warning: ' : 'Status: '}${statusMsg}</div>
+            ${autoNote}
+            <div class="row"><span class="label">Legacy ID:</span> <span class="value">${data.id}</span></div>
+            <div class="row"><span class="label">University:</span> <span class="value">${data.university_name ? data.university_name+' (ID '+data.university_id+')' : data.university_id}</span></div>
+            <div class="row"><span class="label">Student Name:</span> <span class="value">${data.name || ''}</span></div>
+            <div class="row"><span class="label">Certificate Title:</span> <span class="value">${data.title || ''}</span></div>
+            <div class="row"><span class="label">Subject ID:</span> <span class="value">${data.subject_id || ''}</span></div>
+            <div class="row"><span class="label">Issue Date:</span> <span class="value">${data.issued_on || 'Not available'}</span></div>
+            <div class="row"><span class="label">Stored Hash:</span> <span class="hash">${data.legacy_hash || 'Not available'}</span></div>
+            <div class="row"><span class="label">Recomputed Hash:</span> <span class="hash">${data.recomputed_hash}</span></div>
+            <div class="row"><span class="label">Hash Verification:</span> <span class="value">${data.hashMatch ? 'Verified ✅' : 'Failed ❌'}</span></div>
+            <div class="row"><span class="label">Digital Signature:</span> <span class="value">${data.did_signature ? (data.signatureValid ? 'Valid ✅' : 'Invalid ❌') : 'Not signed'}</span></div>
+            <div class="row"><span class="label">Signature Date:</span> <span class="value">${data.signed_at || 'Not available'}</span></div>
+            <div class="row"><span class="label">Canonical Version:</span> <span class="value">${data.canonical_version || 'Not available'}</span></div>
+            <div class="row"><span class="label">Overall Status:</span> <span class="value">${compromised ? 'Not verified - integrity issue' : (data.legacy_hash ? (data.signatureValid ? 'Verified (Signed)' : (data.hashMatch ? 'Verified (Hashed)' : 'Not verified')) : 'Database entry only')}</span></div>
+          `;
+          certData.style.display='block';
+          
+          // Set category badge and message
+          function setCat(cls, label, message){
+            badge.className='cat-badge '+cls;
+            badge.textContent=label;
+            badge.style.display='inline-block';
+            msgBox.className='info-box '+cls.replace('cat-','msg-');
+            msgBox.innerHTML=message;
+            msgBox.style.display='block';
+          }
+          
+          const disclaimer = '<strong>Legacy Certificate:</strong> This record predates full blockchain implementation. Verification relies on canonical hashing'+(data.did_signature?' and digital signatures.':' only.');
+          if (compromised) {
+            setCat('cat-danger','INTEGRITY WARNING', 'The stored hash does not match the recomputed canonical form. This record may have been tampered with. '+disclaimer);
+          } else if (data.signatureValid) {
+            setCat('cat-success','VERIFIED (SIGNED)', 'Legacy record hash matches and has a valid digital signature. '+disclaimer);
+          } else if (data.legacy_hash) {
+            setCat('cat-chain','VERIFIED (HASHED)', 'Legacy record has a stable canonical hash but no digital signature. '+disclaimer);
+          } else {
+            setCat('cat-warning','DATABASE ONLY', 'Record stored without hash or signature. Enhanced verification pending. '+disclaimer);
+          }
+          
+          // Hide advanced section for legacy
+          extra.style.display='none';
+          toggleBtn.style.display='none';
+          actions.style.display='flex';
+          
+          pdfBtn.addEventListener('click', async ()=>{
+            if (!window.jspdf) await loadJsPdf();
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit:'pt' });
+            let y=40; const gap=16; const margin=40;
+            doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.text('Legacy Certificate Verification Report', margin, y); y+=gap+4;
+            doc.setFont('helvetica','normal'); doc.setFontSize(10);
+            doc.text('Generated: '+new Date().toISOString(), margin, y); y+=gap;
+            doc.text('Legacy ID: '+data.id, margin, y); y+=gap;
+            if(data.university_name){ doc.text('University: '+(data.university_name||'')+' (ID '+(data.university_id||'')+')', margin, y); y+=gap; }
+            doc.text('Verification Tier: '+data.tier, margin, y); y+=gap;
+            doc.text('Student Name: '+(data.name||''), margin, y); y+=gap;
+            doc.text('Certificate Title: '+(data.title||''), margin, y); y+=gap;
+            doc.text('Subject ID: '+(data.subject_id||''), margin, y); y+=gap;
+            doc.text('Stored Hash: '+(data.legacy_hash||'Not available'), margin, y); y+=gap;
+            doc.text('Recomputed Hash: '+(data.recomputed_hash||''), margin, y); y+=gap;
+            doc.text('Hash Match: '+(data.hashMatch?'Yes':'No'), margin, y); y+=gap;
+            doc.text('Digital Signature: '+(data.did_signature?(data.signatureValid?'Valid':'Invalid'):'Not signed'), margin, y); y+=gap;
+            doc.save('legacy-verification-'+data.id+'.pdf');
+          });
+        } else {
+          // Modern certificate display
+          const tierParamRaw = tier ? decodeURIComponent(tier) : null;
+          const rescanTierConst = 'OCR verified (hash mismatch – likely re-scanned copy)';
+          let statusForDisplay = data.statusMsg || '';
+          if (tierParamRaw === rescanTierConst) {
+            statusForDisplay = 'Re-scanned copy detected: Blockchain record is authentic, but uploaded PDF hash differs. Showing canonical issued record.';
+          }
+          
+          certData.innerHTML = `
+            <div class="status">Verification Status: ${statusForDisplay}</div>
+            <div class="row"><span class="label">Student Name:</span> <span class="value">${data.name}</span></div>
+            <div class="row"><span class="label">PRN:</span> <span class="value">${data.prn}</span></div>
+            <div class="row"><span class="label">Certificate Title:</span> <span class="value">${data.title}</span></div>
+            <div class="row"><span class="label">Subject ID:</span> <span class="value">${data.subject_id}</span></div>
+            <div class="row"><span class="label">University:</span> <span class="value">${data.university_name ? data.university_name+' (ID '+data.university_id+')' : data.university_id}</span></div>
+            <div class="row"><span class="label">Revocation Status:</span> <span class="value">${data.isRevoked ? 'Revoked ❌' : 'Active ✅'}</span></div>
+            <div class="row"><span class="label">Certificate Hash:</span> <span class="hash" title="${data.hash2}">${(data.hash2)}</span></div>
+          `;
+          certData.style.display='block';
+
+          const tierFromServer = tierParamRaw ? decodeURIComponent(tierParamRaw) : null;
+          let inferredTier = tierFromServer;
+          if (!inferredTier) {
+            if (data.isRevoked) inferredTier = 'Record revoked on blockchain';
+            else if (data.vcHash1MatchesDB && data.vcHash2MatchesDB && !data.isRevoked) inferredTier = 'Blockchain + OCR verified';
+            else inferredTier = data.statusMsg || 'Verification status unknown';
+          }
+          
+          function setCat(cls,label,message){
+            badge.className='cat-badge '+cls;
+            badge.textContent=label;
+            badge.style.display='inline-block';
+            msgBox.className='info-box '+cls.replace('cat-','msg-');
+            msgBox.innerHTML=message;
+            msgBox.style.display='block';
+          }
+          
+          const esc=(s)=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+          switch(inferredTier){
+            case 'Blockchain + OCR verified': setCat('cat-success','FULLY VERIFIED','Complete verification: Document hashes match blockchain records and OCR text matches database entries.'); break;
+            case 'Blockchain verified (OCR not conclusive)': setCat('cat-chain','BLOCKCHAIN VERIFIED','Blockchain verification successful. OCR text matching was inconclusive but document is considered authentic.'); break;
+            case 'OCR verified (hash mismatch – likely re-scanned copy)': setCat('cat-warning','RESCAN DETECTED','Text matches known certificate but PDF hash differs. This appears to be a re-scanned copy. Original digital file preferred.'); break;
+            case 'OCR matched text only (no blockchain record)': setCat('cat-ocr','OCR MATCH ONLY','Text pattern matches but no blockchain record found. Verification limited - request original certificate.'); break;
+            case 'Record revoked on blockchain': setCat('cat-danger','REVOKED','This certificate has been revoked on the blockchain and should not be accepted.'); break;
+            default:
+              if (inferredTier && /failed/i.test(inferredTier)) setCat('cat-danger','VERIFICATION FAILED','Document could not be verified against trusted records.');
+              else setCat('cat-ocr','INFORMATION', esc(inferredTier));
+          }
+          
+          // Safer advanced section: do not expose full VC token by default
+          extra.innerHTML = `
+            <h3>Advanced Verification Details</h3>
+            <div class="info-box msg-warning" id="vcPrivacyNotice">
+              <strong>Privacy Notice:</strong> This Verifiable Credential (VC) token is a signed artifact containing educational claim data. It is NOT an authentication token. Only reveal or share it with trusted verifiers.
+            </div>
+            <div class="row"><span class="label">VC Fingerprint:</span> <span class="value" id="vcFingerprint">Computing…</span></div>
+            <div class="row"><span class="label">JWT Parts:</span> <span class="value"><code id="vcHeaderShort"></code>.<code id="vcPayloadShort"></code>.<code id="vcSigShort"></code></span></div>
+            <div style="margin:0.75rem 0; display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button id="revealVcBtn" class="btn" style="background:#003366;color:#fff;">Reveal VC Token</button>
+              <button id="copyVcBtn" class="btn" style="background:#138808;color:#fff;display:none;">Copy VC Token</button>
+              <button id="hideVcBtn" class="btn" style="background:#6c757d;color:#fff;display:none;">Hide Token</button>
+              <button id="downloadVcBtn" class="btn" style="background:#007BFF;color:#fff;display:none;">Download (.vcjwt)</button>
+            </div>
+            <div id="vcTokenContainer" style="display:none;">
+              <textarea readonly id="vcTokenArea" aria-label="Verifiable Credential JWT" style="height:140px;"></textarea>
+            </div>
+            <div class="row"><span class="label">Credential Subject JSON:</span></div>
+            <pre>${data.credentialSubject ? JSON.stringify(data.credentialSubject, null, 2) : ''}</pre>
+          `;
+          (async ()=>{
+            const vcToken = data.vcJwt || '';
+            if(!vcToken) { document.getElementById('vcFingerprint').textContent='Not available'; return; }
+            // Split token
+            const parts = vcToken.split('.');
+            if(parts.length===3){
+              const [h,p,s] = parts;
+              const short = (x)=> x.length>10 ? x.slice(0,6)+'…'+x.slice(-4): x;
+              document.getElementById('vcHeaderShort').textContent = short(h);
+              document.getElementById('vcPayloadShort').textContent = short(p);
+              document.getElementById('vcSigShort').textContent = short(s);
+            }
+            // Compute SHA-256 fingerprint
+            try {
+              const enc = new TextEncoder().encode(vcToken);
+              const hashBuf = await crypto.subtle.digest('SHA-256', enc);
+              const hashArr = Array.from(new Uint8Array(hashBuf));
+              const hex = hashArr.map(b=>b.toString(16).padStart(2,'0')).join('');
+              document.getElementById('vcFingerprint').textContent = hex.slice(0,32)+'…';
+              document.getElementById('vcFingerprint').title = hex;
+            } catch { document.getElementById('vcFingerprint').textContent='(fingerprint unavailable)'; }
+            // Wire buttons
+            const revealBtn = document.getElementById('revealVcBtn');
+            const hideBtn = document.getElementById('hideVcBtn');
+            const copyBtn = document.getElementById('copyVcBtn');
+            const dlBtn = document.getElementById('downloadVcBtn');
+            const area = document.getElementById('vcTokenArea');
+            const container = document.getElementById('vcTokenContainer');
+            revealBtn.addEventListener('click',()=>{
+              area.value = vcToken;
+              container.style.display='block';
+              copyBtn.style.display='inline-block';
+              hideBtn.style.display='inline-block';
+              dlBtn.style.display='inline-block';
+              revealBtn.style.display='none';
+            });
+            hideBtn.addEventListener('click',()=>{
+              container.style.display='none';
+              copyBtn.style.display='none';
+              hideBtn.style.display='none';
+              dlBtn.style.display='none';
+              area.value='';
+              revealBtn.style.display='inline-block';
+            });
+            copyBtn.addEventListener('click',()=>{
+              navigator.clipboard.writeText(vcToken).then(()=>{
+                copyBtn.textContent='Copied!';
+                setTimeout(()=> copyBtn.textContent='Copy VC Token',1500);
+              });
+            });
+            dlBtn.addEventListener('click',()=>{
+              const blob = new Blob([vcToken], { type:'text/plain' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href=url; a.download='credential.vcjwt';
+              document.body.appendChild(a); a.click(); a.remove();
+              URL.revokeObjectURL(url);
+            });
+          })();
+          extra.style.display='none';
+          actions.style.display='flex';
+          toggleBtn.style.display='inline-block';
+          
+          toggleBtn.addEventListener('click',()=>{
+            const vis = extra.style.display!=='none';
+            extra.style.display = vis ? 'none':'block';
+            toggleBtn.textContent = vis ? 'Show Advanced Details':'Hide Advanced Details';
+          });
+          
+          pdfBtn.addEventListener('click', async()=>{
+            if(!window.jspdf) await loadJsPdf();
+            const { jsPDF } = window.jspdf; const doc = new jsPDF({compress:true,unit:'pt'});
+            let y=40; const gap=16; const margin=40;
+            doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.text('Certificate Verification Report', margin,y); y+=gap+4;
+            doc.setFont('helvetica','normal'); doc.setFontSize(10);
+            doc.text('Generated: '+new Date().toISOString(), margin,y); y+=gap;
+            doc.text('Status: '+(statusForDisplay||''), margin,y); y+=gap;
+            doc.text('Valid: '+(data.isValid?'Yes':'No'), margin,y); y+=gap;
+            doc.text('Revoked: '+(data.isRevoked?'Yes':'No'), margin,y); y+=gap;
+            doc.text('Certificate Hash: '+(data.hash2||''), margin,y); y+=gap;
+            doc.text('Student Name: '+(data.name||''), margin,y); y+=gap;
+            doc.text('PRN: '+(data.prn||''), margin,y); y+=gap;
+            doc.text('Title: '+(data.title||''), margin,y); y+=gap;
+            doc.text('Subject ID: '+(data.subject_id||''), margin,y); y+=gap;
+            if(data.university_name){ doc.text('University: '+(data.university_name||'')+' (ID '+(data.university_id||'')+')', margin,y); y+=gap; } else { doc.text('University ID: '+(data.university_id||''), margin,y); y+=gap; }
+            doc.save('verification-report-'+(data.hash2?data.hash2.slice(0,8):'report')+'.pdf');
+          });
+        }
+
+        function loadJsPdf(){
+          return new Promise((resolve,reject)=>{
+            const s=document.createElement('script');
+            s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+            s.onload=()=>resolve();
+            s.onerror=()=>reject(new Error('Failed to load PDF library'));
+            document.head.appendChild(s);
+          });
+        }
+
+      } catch (e) {
+        loadingEl.style.display='none';
+        errorEl.textContent='Verification Error: '+e.message;
+        errorEl.style.display='block';
+      }
+    }
+
+    loadCertificate();
+  </script>
+</body>
+</html>
